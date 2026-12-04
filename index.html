@@ -3,207 +3,416 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BioGuard AI — Health, Hygiene &amp; Air Monitor</title>
+  <title>BioGuard AI — Smart Health &amp; Air Monitor</title>
   <style>
     :root {
-      --bg: #f4f7f9;
-      --card: #ffffff;
-      --primary: #0f6e56;
-      --primary-dark: #094d3c;
-      --bt: #1d4ed8;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --ok-bg: #d1fae5;
-      --ok-text: #065f46;
-      --warn-bg: #fef3c7;
-      --warn-text: #b45309;
-      --bad-bg: #fee2e2;
-      --bad-text: #b91c1c;
+      --bg-grad: linear-gradient(135deg, #090d16 0%, #0f1f38 45%, #0a2e2c 100%);
+      --card: rgba(255, 255, 255, 0.08);
+      --card-solid: #111927;
+      --border: rgba(255, 255, 255, 0.14);
+      --emerald: #10b981;
+      --cyan: #06b6d4;
+      --blue: #3b82f6;
+      --purple: #8b5cf6;
+      --pink: #ec4899;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 76px; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg-grad);
+      color: var(--text);
+      padding-bottom: 84px;
+      overflow-x: hidden;
+    }
+
+    /* Animated Ambient Glow Orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.35;
+      z-index: 0;
+      pointer-events: none;
+      animation: floatOrb 8s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 240px; height: 240px; background: #10b981; top: -40px; left: -60px; }
+    .orb-2 { width: 260px; height: 260px; background: #3b82f6; bottom: 80px; right: -70px; animation-delay: 2s; }
+    .orb-3 { width: 200px; height: 200px; background: #8b5cf6; top: 40%; left: 30%; animation-delay: 4s; }
+    @keyframes floatOrb {
+      from { transform: translateY(0px) scale(1); }
+      to { transform: translateY(24px) scale(1.08); }
+    }
+
+    /* Splash Welcome Overlay */
+    #welcomeSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at top, #132a4a 0%, #070b14 85%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    #welcomeSplash.hidden {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+    .shield-logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #10b981, #06b6d4, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      box-shadow: 0 0 40px rgba(16, 185, 129, 0.55);
+      margin-bottom: 20px;
+      animation: pulseGlow 2.2s infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 32px rgba(16, 185, 129, 0.5); }
+      50% { transform: scale(1.06); box-shadow: 0 0 52px rgba(6, 182, 212, 0.75); }
+    }
+    .splash-title {
+      font-size: 32px;
+      font-weight: 900;
+      margin: 0 0 8px;
+      background: linear-gradient(90deg, #34d399, #38bdf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .splash-sub {
+      color: #cbd5e1;
+      font-size: 14px;
+      max-width: 320px;
+      line-height: 1.5;
+      margin-bottom: 28px;
+    }
+    .enter-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 16px 34px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(90deg, #10b981, #06b6d4, #3b82f6);
+      box-shadow: 0 10px 28px rgba(6, 182, 212, 0.45);
+      cursor: pointer;
+    }
+
     header {
-      background: var(--card);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 17, 30, 0.8);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       padding: 14px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 10;
     }
-    header h1 { margin: 0; font-size: 18px; color: var(--primary); }
-    .status-badge {
+    header h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #34d399, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .sound-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 999px;
+      padding: 5px 10px;
       font-size: 12px;
+      cursor: pointer;
+    }
+    .status-badge {
+      font-size: 11px;
       font-weight: 700;
       padding: 5px 10px;
       border-radius: 999px;
-      background: var(--bad-bg);
-      color: var(--bad-text);
+      background: rgba(244, 63, 94, 0.2);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.4);
     }
-    .status-badge.connected { background: var(--ok-bg); color: var(--ok-text); }
-    .container { max-width: 640px; margin: 0 auto; padding: 16px; }
-    .page { display: none; }
+    .status-badge.connected {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .container { position: relative; z-index: 5; max-width: 640px; margin: 0 auto; padding: 16px; }
+    .page { display: none; animation: fadeIn 0.25s ease; }
     .page.active { display: block; }
-    .card {
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(59, 130, 246, 0.25), rgba(139, 92, 246, 0.25));
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(12px);
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.25);
+      color: #6ee7b7;
+      margin-bottom: 10px;
+    }
+    .hero-banner h2 { margin: 0 0 8px; font-size: 23px; line-height: 1.25; }
+    .hero-banner p { margin: 0 0 16px; font-size: 13.5px; color: #cbd5e1; line-height: 1.5; }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .mini-tile {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+    .mini-tile .icon { font-size: 22px; margin-bottom: 4px; }
+    .mini-tile .t-title { font-size: 12px; font-weight: 700; }
+    .mini-tile .t-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      backdrop-filter: blur(12px);
     }
+    .card-pulse { border-left: 4px solid var(--rose); }
+    .card-aqi { border-left: 4px solid var(--amber); }
+    .card-moisture { border-left: 4px solid var(--cyan); }
+
     .btn {
       width: 100%;
       border: none;
-      border-radius: 12px;
-      padding: 13px 16px;
+      border-radius: 14px;
+      padding: 14px 16px;
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       margin-bottom: 10px;
+      color: #fff;
+      transition: transform 0.12s;
     }
-    .btn-green { background: var(--primary); color: #fff; }
-    .btn-blue { background: var(--bt); color: #fff; }
-    .btn-dark { background: var(--text); color: #fff; }
-    .label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-    .value { font-size: 34px; font-weight: 800; margin: 6px 0; }
+    .btn:active { transform: scale(0.98); }
+    .btn-green { background: linear-gradient(90deg, #059669, #10b981); box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3); }
+    .btn-blue { background: linear-gradient(90deg, #2563eb, #06b6d4); box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3); }
+    .btn-purple { background: linear-gradient(90deg, #7c3aed, #ec4899); box-shadow: 0 6px 18px rgba(124, 58, 237, 0.3); }
+
+    .label { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.7px; text-transform: uppercase; }
+    .value { font-size: 36px; font-weight: 900; margin: 6px 0; }
     .pill {
       display: inline-block;
       margin-top: 4px;
-      padding: 4px 10px;
-      border-radius: 8px;
+      padding: 5px 11px;
+      border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      background: var(--warn-bg);
-      color: var(--warn-text);
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
     }
-    .pill.ok { background: var(--ok-bg); color: var(--ok-text); }
-    .pill.bad { background: var(--bad-bg); color: var(--bad-text); }
+    .pill.ok { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+    .pill.bad { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
     .info-text { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
     .chat-log {
       height: 300px;
       overflow-y: auto;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 12px;
-      background: #f8fafc;
+      background: rgba(9, 13, 22, 0.55);
       margin-bottom: 10px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
     .bubble {
-      padding: 10px 12px;
-      border-radius: 12px;
+      padding: 10px 13px;
+      border-radius: 14px;
       font-size: 14px;
       line-height: 1.45;
       max-width: 88%;
     }
-    .bubble.ai { background: #fff; border: 1px solid var(--border); align-self: flex-start; }
-    .bubble.me { background: var(--primary); color: #fff; align-self: flex-end; }
+    .bubble.ai { background: rgba(255, 255, 255, 0.1); border: 1px solid var(--border); align-self: flex-start; }
+    .bubble.me { background: linear-gradient(90deg, #059669, #0891b2); color: #fff; align-self: flex-end; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .chip {
-      border: none;
+      border: 1px solid var(--border);
       border-radius: 999px;
       padding: 6px 12px;
       font-size: 12px;
       font-weight: 600;
-      background: #e2e8f0;
-      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
       cursor: pointer;
     }
     .input-row { display: flex; gap: 8px; }
     .input-row input {
       flex: 1;
-      padding: 11px 12px;
+      padding: 12px;
       border: 1px solid var(--border);
       border-radius: 12px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #fff;
       font-size: 14px;
     }
     .input-row button {
-      padding: 0 16px;
+      padding: 0 18px;
       border: none;
       border-radius: 12px;
-      background: var(--primary);
+      background: linear-gradient(90deg, #10b981, #06b6d4);
       color: #fff;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
+
     .bottom-nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      background: var(--card);
+      z-index: 25;
+      background: rgba(11, 17, 30, 0.9);
+      backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 8px 0;
+      padding: 10px 0;
     }
     .bottom-nav button {
       background: none;
       border: none;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--muted);
       cursor: pointer;
-      padding: 6px 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
     }
-    .bottom-nav button.active { color: var(--primary); }
+    .bottom-nav button.active {
+      color: #fff;
+      background: rgba(16, 185, 129, 0.25);
+    }
   </style>
 </head>
 <body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- COLORFUL WELCOME SPLASH WITH SOUND -->
+  <div id="welcomeSplash">
+    <div class="shield-logo">🛡️</div>
+    <h1 class="splash-title">BioGuard AI</h1>
+    <p class="splash-sub">
+      Real-Time Pulse, Air Quality &amp; Air Moisture Protection Powered by Smart Arduino Sensors
+    </p>
+    <button class="enter-btn" onclick="startExperience()">Tap to Enter BioGuard AI ✨</button>
+  </div>
+
   <header>
-    <h1>BioGuard AI</h1>
-    <span id="connBadge" class="status-badge">Arduino Not Connected</span>
+    <h1>🛡️ BioGuard AI</h1>
+    <div class="header-actions">
+      <button class="sound-btn" onclick="playWelcomeSound()" title="Replay welcome sound">🔊</button>
+      <span id="connBadge" class="status-badge">Not Connected</span>
+    </div>
   </header>
 
   <div class="container">
     <!-- HOME -->
     <section id="page-home" class="page active">
-      <div class="card">
-        <h2 style="margin-top:0">Health, Air Moisture &amp; Safety Monitor</h2>
-        <p class="info-text" style="font-size:14px">
-          Connect your Arduino via <b>Bluetooth</b> or <b>USB OTG</b> to track pulse rate, air quality, and moisture content in the air with live AI precautions.
+      <div class="hero-banner">
+        <span class="hero-tag">● Live Bio-Environment Shield</span>
+        <h2>Welcome to BioGuard AI</h2>
+        <p>
+          Monitor your heart rate, smoke/gas air quality, and moisture content in the air wirelessly via <b>Bluetooth</b> or <b>USB OTG</b>.
         </p>
-        <button class="btn btn-green" onclick="openPage('monitor')">Open Live Monitor →</button>
-        <button class="btn btn-blue" onclick="openPage('monitor')">Connect via Bluetooth / USB</button>
-        <button class="btn btn-dark" onclick="openPage('chat')">Ask AI Health &amp; Air Assistant</button>
+        <button class="btn btn-green" onclick="openPage('monitor')">🚀 Open Live Sensor Monitor</button>
+        <button class="btn btn-blue" onclick="openPage('monitor')">🔵 Connect Bluetooth / USB</button>
+        <button class="btn btn-purple" onclick="openPage('chat')">🤖 Ask BioGuard AI Assistant</button>
+      </div>
+
+      <div class="feature-grid">
+        <div class="mini-tile">
+          <div class="icon">❤️</div>
+          <div class="t-title">Pulse BPM</div>
+          <div class="t-sub">Pin A0</div>
+        </div>
+        <div class="mini-tile">
+          <div class="icon">🌫️</div>
+          <div class="t-title">MQ-2 AQI</div>
+          <div class="t-sub">Pin A1</div>
+        </div>
+        <div class="mini-tile">
+          <div class="icon">💧</div>
+          <div class="t-title">Air Moisture</div>
+          <div class="t-sub">Humidity %</div>
+        </div>
       </div>
     </section>
 
     <!-- MONITOR -->
     <section id="page-monitor" class="page">
       <div class="card">
-        <button id="btConnectBtn" class="btn btn-blue" onclick="toggleBluetooth()">Connect via Bluetooth</button>
-        <button id="usbConnectBtn" class="btn btn-green" onclick="toggleUSB()">Connect via USB OTG</button>
+        <button id="btConnectBtn" class="btn btn-blue" onclick="toggleBluetooth()">🔵 Connect via Bluetooth</button>
+        <button id="usbConnectBtn" class="btn btn-green" onclick="toggleUSB()">🔌 Connect via USB OTG</button>
         <div id="connStatusText" class="info-text">
           Choose Bluetooth (BLE UART) or USB OTG (Web Serial / WebUSB).
         </div>
       </div>
 
-      <div class="card">
-        <div class="label">Pulse Rate Sensor (A0)</div>
-        <div class="value"><span id="bpmDisplay">--</span> <span style="font-size:18px">BPM</span></div>
+      <div class="card card-pulse">
+        <div class="label">❤️ Pulse Rate Sensor (A0)</div>
+        <div class="value"><span id="bpmDisplay">--</span> <span style="font-size:18px;color:#fda4af">BPM</span></div>
         <div id="bpmPill" class="pill">Waiting for data</div>
       </div>
 
-      <div class="card">
-        <div class="label">Air Quality &amp; Gas (A1)</div>
-        <div class="value"><span id="aqiDisplay">--</span> <span style="font-size:18px">AQI</span></div>
+      <div class="card card-aqi">
+        <div class="label">🌫️ Air Quality &amp; Gas (A1)</div>
+        <div class="value"><span id="aqiDisplay">--</span> <span style="font-size:18px;color:#fcd34d">AQI</span></div>
         <div id="aqiPill" class="pill">Waiting for data</div>
       </div>
 
-      <div class="card">
-        <div class="label">Moisture Content in Air</div>
-        <div class="value"><span id="moistureDisplay">--</span> <span style="font-size:18px">%</span></div>
+      <div class="card card-moisture">
+        <div class="label">💧 Moisture Content in Air</div>
+        <div class="value"><span id="moistureDisplay">--</span> <span style="font-size:18px;color:#67e8f9">%</span></div>
         <div id="moisturePill" class="pill">Waiting for moisture data</div>
       </div>
 
-      <button class="btn btn-dark" onclick="askAboutAllReadings()">Ask AI About Precautions →</button>
+      <button class="btn btn-purple" onclick="askAboutAllReadings()">✨ Ask AI About Precautions →</button>
     </section>
 
     <!-- AI CHAT -->
@@ -214,13 +423,13 @@
         </div>
         <div id="chatLog" class="chat-log">
           <div class="bubble ai">
-            Hi! Ask me about moisture content in the air, mold/dampness precautions, air quality, or your pulse rate.
+            Welcome to BioGuard AI! Ask me about moisture content in the air, air quality masks, or your heart rate.
           </div>
         </div>
         <div class="chips">
-          <button class="chip" onclick="sendQuick('How is moisture in the air affecting comfort and mold?')">Air moisture check</button>
-          <button class="chip" onclick="sendQuick('Do I need a mask outside right now?')">Need a mask?</button>
-          <button class="chip" onclick="sendQuick('Give me health and hygiene precautions')">Precautions</button>
+          <button class="chip" onclick="sendQuick('How is moisture in the air affecting comfort and mold?')">💧 Air moisture</button>
+          <button class="chip" onclick="sendQuick('Do I need a mask outside right now?')">😷 Need a mask?</button>
+          <button class="chip" onclick="sendQuick('Give me health and hygiene precautions')">🛡️ Precautions</button>
         </div>
         <div class="input-row">
           <input id="chatInput" type="text" placeholder="Ask about air moisture, AQI, or BPM..." onkeydown="if(event.key==='Enter')sendMessage()" />
@@ -231,9 +440,9 @@
   </div>
 
   <nav class="bottom-nav">
-    <button id="nav-home" class="active" onclick="openPage('home')">Home</button>
-    <button id="nav-monitor" onclick="openPage('monitor')">Monitor</button>
-    <button id="nav-chat" onclick="openPage('chat')">AI Chat</button>
+    <button id="nav-home" class="active" onclick="openPage('home')">🏠 Home</button>
+    <button id="nav-monitor" onclick="openPage('monitor')">📡 Monitor</button>
+    <button id="nav-chat" onclick="openPage('chat')">🤖 AI Chat</button>
   </nav>
 
   <script type="module">
@@ -252,6 +461,43 @@
     let usbReading = false;
     let incomingBuffer = '';
 
+    // Futuristic Welcome Chime + Voice ("Welcome to BioGuard AI")
+    window.playWelcomeSound = function() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 - E5 - G5 - C6
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.11);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + idx * 0.11 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.11 + 0.42);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.11);
+          osc.stop(ctx.currentTime + idx * 0.11 + 0.45);
+        });
+      } catch (_) {}
+
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance('Welcome to BioGuard AI');
+          utter.rate = 1.0;
+          utter.pitch = 1.08;
+          window.speechSynthesis.speak(utter);
+        } catch (_) {}
+      }
+    };
+
+    window.startExperience = function() {
+      playWelcomeSound();
+      document.getElementById('welcomeSplash').classList.add('hidden');
+    };
+
     window.openPage = function(page) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active'));
@@ -266,15 +512,15 @@
       const statusText = document.getElementById('connStatusText');
 
       if (connected) {
-        badge.textContent = 'Arduino Connected';
+        badge.textContent = 'Connected';
         badge.classList.add('connected');
         if (btDevice) btBtn.textContent = 'Disconnect Bluetooth';
         if (usbPort) usbBtn.textContent = 'Disconnect USB OTG';
       } else {
-        badge.textContent = 'Arduino Not Connected';
+        badge.textContent = 'Not Connected';
         badge.classList.remove('connected');
-        btBtn.textContent = 'Connect via Bluetooth';
-        usbBtn.textContent = 'Connect via USB OTG';
+        btBtn.textContent = '🔵 Connect via Bluetooth';
+        usbBtn.textContent = '🔌 Connect via USB OTG';
       }
       if (message) statusText.textContent = message;
     }
@@ -465,7 +711,7 @@
           notes.push(`Air moisture is at a comfortable level (${moistureVal}%).`);
         }
       } else if (text.includes('moisture') || text.includes('humid') || text.includes('damp')) {
-        notes.push('Connect your sensor sending "moisture" (0–100%) to see live moisture content in the air; generally 30%–65% is comfortable, while high moisture above 65% encourages dampness and mold.');
+        notes.push('Connect your sensor sending "moisture" (0–100%) to see live moisture content in the air; 30%–65% is comfortable, while above 65% encourages dampness and mold.');
       }
 
       if (aqiVal !== null) {
