@@ -1,14 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BioGuard AI — Smart Health &amp; Air Monitor</title>
+  <title>BioGuard AI — Smart Health, Climate &amp; Air Monitor</title>
   <style>
     :root {
       --bg-grad: linear-gradient(135deg, #090d16 0%, #0f1f38 45%, #0a2e2c 100%);
       --card: rgba(255, 255, 255, 0.08);
-      --card-solid: #111927;
       --border: rgba(255, 255, 255, 0.14);
       --emerald: #10b981;
       --cyan: #06b6d4;
@@ -186,21 +186,21 @@
 
     .feature-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
       margin-bottom: 16px;
     }
     .mini-tile {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 12px 10px;
+      padding: 10px 6px;
       text-align: center;
       backdrop-filter: blur(10px);
     }
-    .mini-tile .icon { font-size: 22px; margin-bottom: 4px; }
-    .mini-tile .t-title { font-size: 12px; font-weight: 700; }
-    .mini-tile .t-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .mini-tile .icon { font-size: 20px; margin-bottom: 4px; }
+    .mini-tile .t-title { font-size: 11px; font-weight: 700; }
+    .mini-tile .t-sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
     .card {
       background: var(--card);
@@ -213,6 +213,7 @@
     .card-pulse { border-left: 4px solid var(--rose); }
     .card-aqi { border-left: 4px solid var(--amber); }
     .card-moisture { border-left: 4px solid var(--cyan); }
+    .card-temp { border-left: 4px solid var(--pink); }
 
     .btn {
       width: 100%;
@@ -247,8 +248,31 @@
     .pill.bad { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
     .info-text { font-size: 12px; color: var(--muted); line-height: 1.45; }
 
+    .voice-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .voice-toggle {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      cursor: pointer;
+    }
+    .voice-toggle.muted {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+    }
+
     .chat-log {
-      height: 300px;
+      height: 290px;
       overflow-y: auto;
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -289,8 +313,22 @@
       color: #fff;
       font-size: 14px;
     }
-    .input-row button {
-      padding: 0 18px;
+    .mic-btn {
+      padding: 0 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: linear-gradient(90deg, #7c3aed, #ec4899);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mic-btn.listening {
+      animation: pulseGlow 1s infinite;
+      outline: 2px solid #38bdf8;
+    }
+    .input-row button.send-btn {
+      padding: 0 16px;
       border: none;
       border-radius: 12px;
       background: linear-gradient(90deg, #10b981, #06b6d4);
@@ -338,7 +376,7 @@
     <div class="shield-logo">🛡️</div>
     <h1 class="splash-title">BioGuard AI</h1>
     <p class="splash-sub">
-      Real-Time Pulse, Air Quality &amp; Air Moisture Protection Powered by Smart Arduino Sensors
+      Real-Time Pulse, Air Quality, Air Moisture &amp; Temperature Shield with Live Voice Guidance
     </p>
     <button class="enter-btn" onclick="startExperience()">Tap to Enter BioGuard AI ✨</button>
   </div>
@@ -358,28 +396,33 @@
         <span class="hero-tag">● Live Bio-Environment Shield</span>
         <h2>Welcome to BioGuard AI</h2>
         <p>
-          Monitor your heart rate, smoke/gas air quality, and moisture content in the air wirelessly via <b>Bluetooth</b> or <b>USB OTG</b>.
+          Track heart rate, air quality, moisture content in the air, and surrounding temperature via <b>Bluetooth</b> or <b>USB OTG</b> with smart food, outdoor, and voice advice.
         </p>
         <button class="btn btn-green" onclick="openPage('monitor')">🚀 Open Live Sensor Monitor</button>
         <button class="btn btn-blue" onclick="openPage('monitor')">🔵 Connect Bluetooth / USB</button>
-        <button class="btn btn-purple" onclick="openPage('chat')">🤖 Ask BioGuard AI Assistant</button>
+        <button class="btn btn-purple" onclick="openPage('chat')">🎙️ Open Voice &amp; AI Assistant</button>
       </div>
 
       <div class="feature-grid">
         <div class="mini-tile">
           <div class="icon">❤️</div>
-          <div class="t-title">Pulse BPM</div>
-          <div class="t-sub">Pin A0</div>
+          <div class="t-title">Pulse</div>
+          <div class="t-sub">BPM</div>
         </div>
         <div class="mini-tile">
           <div class="icon">🌫️</div>
-          <div class="t-title">MQ-2 AQI</div>
-          <div class="t-sub">Pin A1</div>
+          <div class="t-title">Air AQI</div>
+          <div class="t-sub">MQ-2</div>
         </div>
         <div class="mini-tile">
           <div class="icon">💧</div>
-          <div class="t-title">Air Moisture</div>
-          <div class="t-sub">Humidity %</div>
+          <div class="t-title">Moisture</div>
+          <div class="t-sub">Air %</div>
+        </div>
+        <div class="mini-tile">
+          <div class="icon">🌡️</div>
+          <div class="t-title">Temp</div>
+          <div class="t-sub">°C</div>
         </div>
       </div>
     </section>
@@ -412,28 +455,44 @@
         <div id="moisturePill" class="pill">Waiting for moisture data</div>
       </div>
 
-      <button class="btn btn-purple" onclick="askAboutAllReadings()">✨ Ask AI About Precautions →</button>
+      <div class="card card-temp">
+        <div class="label">🌡️ Surrounding Temperature</div>
+        <div class="value"><span id="tempDisplay">--</span> <span style="font-size:18px;color:#f9a8d4">°C</span></div>
+        <div id="tempPill" class="pill">Waiting for temperature data</div>
+      </div>
+
+      <button class="btn btn-purple" onclick="askAboutAllReadings()">✨ Get Precautions (Food &amp; Going Outside) →</button>
     </section>
 
-    <!-- AI CHAT -->
+    <!-- AI CHAT & LIVE VOICE -->
     <section id="page-chat" class="page">
       <div class="card">
-        <div id="sensorSummary" class="info-text" style="margin-bottom:8px">
-          Current Readings — BPM: -- | AQI: -- | Air Moisture: --%
+        <div class="voice-bar">
+          <div id="sensorSummary" class="info-text">
+            BPM: -- | AQI: -- | Moisture: --% | Temp: --°C
+          </div>
+          <button id="autoVoiceBtn" class="voice-toggle" onclick="toggleAutoSpeak()">🔊 Voice Replies: ON</button>
         </div>
+
         <div id="chatLog" class="chat-log">
           <div class="bubble ai">
-            Welcome to BioGuard AI! Ask me about moisture content in the air, air quality masks, or your heart rate.
+            Welcome to BioGuard AI! Tap <b>🎤</b> to talk live, or ask whether to go outside, what to eat or drink, and how air moisture and temperature affect you.
           </div>
         </div>
+
         <div class="chips">
-          <button class="chip" onclick="sendQuick('How is moisture in the air affecting comfort and mold?')">💧 Air moisture</button>
-          <button class="chip" onclick="sendQuick('Do I need a mask outside right now?')">😷 Need a mask?</button>
-          <button class="chip" onclick="sendQuick('Give me health and hygiene precautions')">🛡️ Precautions</button>
+          <button class="chip" onclick="sendQuick('Should I go outside right now based on temperature, moisture, and air quality?')">🚶 Go outside?</button>
+          <button class="chip" onclick="sendQuick('What should I eat and drink right now for the temperature and moisture?')">🍲 What to eat?</button>
+          <button class="chip" onclick="sendQuick('How is moisture and temperature around affecting me?')">💧🌡️ Climate check</button>
         </div>
+
         <div class="input-row">
-          <input id="chatInput" type="text" placeholder="Ask about air moisture, AQI, or BPM..." onkeydown="if(event.key==='Enter')sendMessage()" />
-          <button onclick="sendMessage()">Send</button>
+          <input id="chatInput" type="text" placeholder="Ask or tap mic to speak live..." onkeydown="if(event.key==='Enter')sendMessage()" />
+          <button id="micBtn" class="mic-btn" onclick="startVoiceInput()" title="Speak live">🎤</button>
+          <button class="send-btn" onclick="sendMessage()">Send</button>
+        </div>
+        <div id="voiceStatus" class="info-text" style="margin-top:6px">
+          Tip: Tap 🎤 to speak your question aloud.
         </div>
       </div>
     </section>
@@ -442,7 +501,7 @@
   <nav class="bottom-nav">
     <button id="nav-home" class="active" onclick="openPage('home')">🏠 Home</button>
     <button id="nav-monitor" onclick="openPage('monitor')">📡 Monitor</button>
-    <button id="nav-chat" onclick="openPage('chat')">🤖 AI Chat</button>
+    <button id="nav-chat" onclick="openPage('chat')">🎙️ Voice AI</button>
   </nav>
 
   <script type="module">
@@ -454,6 +513,8 @@
     let bpmVal = null;
     let aqiVal = null;
     let moistureVal = null;
+    let tempVal = null;
+    let autoSpeak = true;
 
     let btDevice = null;
     let btChar = null;
@@ -461,12 +522,23 @@
     let usbReading = false;
     let incomingBuffer = '';
 
+    function speakText(text) {
+      if (!autoSpeak || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = 1.02;
+        utter.pitch = 1.05;
+        window.speechSynthesis.speak(utter);
+      } catch (_) {}
+    }
+
     // Futuristic Welcome Chime + Voice ("Welcome to BioGuard AI")
     window.playWelcomeSound = function() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         const ctx = new AudioCtx();
-        const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 - E5 - G5 - C6
+        const notes = [523.25, 659.25, 783.99, 1046.5];
         notes.forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -482,20 +554,22 @@
         });
       } catch (_) {}
 
-      if ('speechSynthesis' in window) {
-        try {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance('Welcome to BioGuard AI');
-          utter.rate = 1.0;
-          utter.pitch = 1.08;
-          window.speechSynthesis.speak(utter);
-        } catch (_) {}
-      }
+      speakText('Welcome to BioGuard AI');
     };
 
     window.startExperience = function() {
       playWelcomeSound();
       document.getElementById('welcomeSplash').classList.add('hidden');
+    };
+
+    window.toggleAutoSpeak = function() {
+      autoSpeak = !autoSpeak;
+      const btn = document.getElementById('autoVoiceBtn');
+      btn.textContent = autoSpeak ? '🔊 Voice Replies: ON' : '🔇 Voice Replies: OFF';
+      btn.classList.toggle('muted', !autoSpeak);
+      if (!autoSpeak && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
     };
 
     window.openPage = function(page) {
@@ -575,8 +649,25 @@
         }
       }
 
+      const tRaw = (typeof data.temp === 'number') ? data.temp : data.temperature;
+      if (typeof tRaw === 'number' && !Number.isNaN(tRaw)) {
+        tempVal = Math.round(tRaw * 10) / 10;
+        document.getElementById('tempDisplay').textContent = tempVal;
+        const pill = document.getElementById('tempPill');
+        if (tempVal > 33) {
+          pill.textContent = 'Hot Surrounding Temperature';
+          pill.className = 'pill bad';
+        } else if (tempVal < 18) {
+          pill.textContent = 'Cool Surrounding Temperature';
+          pill.className = 'pill';
+        } else {
+          pill.textContent = 'Comfortable Temperature';
+          pill.className = 'pill ok';
+        }
+      }
+
       document.getElementById('sensorSummary').textContent =
-        `Current Readings — BPM: ${bpmVal ?? '--'} | AQI: ${aqiVal ?? '--'} | Air Moisture: ${moistureVal !== null ? moistureVal + '%' : '--%'}`;
+        `BPM: ${bpmVal ?? '--'} | AQI: ${aqiVal ?? '--'} | Moisture: ${moistureVal !== null ? moistureVal + '%' : '--%'} | Temp: ${tempVal !== null ? tempVal + '°C' : '--°C'}`;
     }
 
     function consumeText(text) {
@@ -699,44 +790,60 @@
     };
 
     function buildAIReply(prompt) {
-      const text = prompt.toLowerCase();
+      const q = prompt.toLowerCase();
       const notes = [];
 
-      if (moistureVal !== null) {
-        if (moistureVal > 65) {
-          notes.push(`Moisture content in the air is high (${moistureVal}%). Keep rooms ventilated or use a dehumidifier/fan to reduce dampness and mold growth.`);
-        } else if (moistureVal < 30) {
-          notes.push(`Air moisture is low (${moistureVal}%). Dry air can irritate your throat and skin—stay hydrated and consider light humidification.`);
-        } else {
-          notes.push(`Air moisture is at a comfortable level (${moistureVal}%).`);
-        }
-      } else if (text.includes('moisture') || text.includes('humid') || text.includes('damp')) {
-        notes.push('Connect your sensor sending "moisture" (0–100%) to see live moisture content in the air; 30%–65% is comfortable, while above 65% encourages dampness and mold.');
+      const hasAnySensor = (bpmVal !== null || aqiVal !== null || moistureVal !== null || tempVal !== null);
+      if (!hasAnySensor) {
+        return 'No sensor readings yet. Connect your Arduino via Bluetooth or USB OTG in Monitor so I can check temperature, air moisture, AQI, and pulse.';
       }
 
-      if (aqiVal !== null) {
-        if (aqiVal > 200) {
-          notes.push(`AQI is high (${aqiVal}). Avoid smoke/fumes and wear an N95 mask outdoors.`);
-        } else if (aqiVal > 100) {
-          notes.push(`AQI is moderate (${aqiVal}). Wearing a mask in dusty or smoky areas is recommended.`);
+      // 1. Going outside guidance
+      const highRiskOutdoors = (aqiVal !== null && aqiVal > 200) || (tempVal !== null && tempVal > 37);
+      const cautionOutdoors = (aqiVal !== null && aqiVal > 100) || (tempVal !== null && tempVal > 32) || (moistureVal !== null && moistureVal > 75);
+
+      if (q.includes('outside') || q.includes('go out') || q.includes('walk') || q.includes('precaution')) {
+        if (highRiskOutdoors) {
+          notes.push('Going outside right now is risky—stay indoors if possible, keep windows closed, and wear a well-fitted mask if you must step out.');
+        } else if (cautionOutdoors) {
+          notes.push('You can go outside with caution: keep outdoor time short, pick a shaded or ventilated path, and wear a mask if air quality is hazy or dusty.');
         } else {
-          notes.push(`Air quality is good (${aqiVal} AQI).`);
+          notes.push('Conditions look favorable to go outside—enjoy fresh air and stay hydrated.');
         }
       }
 
-      if (bpmVal !== null && bpmVal > 0) {
-        if (bpmVal > 100) {
-          notes.push(`Pulse is elevated at ${bpmVal} BPM—rest and drink water.`);
-        } else if (bpmVal < 60) {
-          notes.push(`Pulse is ${bpmVal} BPM—rest and check if you feel any dizziness.`);
-        } else {
-          notes.push(`Pulse is normal at ${bpmVal} BPM.`);
+      // 2. Temperature & surrounding moisture awareness + what to eat/drink
+      if (tempVal !== null || moistureVal !== null) {
+        const tempDesc = tempVal !== null ? `${tempVal}°C` : 'unknown temp';
+        const moistDesc = moistureVal !== null ? `${moistureVal}% air moisture` : 'unknown moisture';
+
+        if (tempVal !== null && tempVal >= 32 && moistureVal !== null && moistureVal >= 65) {
+          notes.push(`Surrounding temperature (${tempDesc}) and high air moisture (${moistDesc}) feel heavy and muggy. Eat light, water-rich foods like cucumber, watermelon, or fresh fruit, drink plenty of water or electrolyte fluids, and avoid heavy oily or spicy meals.`);
+        } else if (tempVal !== null && tempVal >= 32) {
+          notes.push(`Temperature is warm (${tempDesc}). Drink water regularly, eat cooling fruits and light meals, and avoid heavy exertion in direct sun.`);
+        } else if (moistureVal !== null && moistureVal > 65) {
+          notes.push(`Moisture content in the air is high (${moistDesc}), which can cause dampness and mold. Eat freshly cooked, warm, easy-to-digest foods, keep food covered, and ventilate the room.`);
+        } else if (moistureVal !== null && moistureVal < 30) {
+          notes.push(`Air is dry (${moistDesc}). Sip water or warm herbal tea and eat hydrating fruits to soothe dry throat and skin.`);
+        } else if (q.includes('eat') || q.includes('food') || q.includes('drink') || q.includes('moisture') || q.includes('temp')) {
+          notes.push(`Around you: ${tempDesc} and ${moistDesc}. Balanced home-cooked meals, fresh fruits, and steady water intake are ideal.`);
         }
+      }
+
+      // 3. Air quality (AQI) & pulse (BPM)
+      if (aqiVal !== null && aqiVal > 100) {
+        notes.push(`Air quality is ${aqiVal} AQI—consider wearing a mask in smoky or dusty areas.`);
+      }
+      if (bpmVal !== null && bpmVal > 100) {
+        notes.push(`Your pulse is elevated at ${bpmVal} BPM—sit calmly, rest, and drink water.`);
+      } else if (bpmVal !== null && bpmVal > 0 && bpmVal < 60) {
+        notes.push(`Your pulse is ${bpmVal} BPM—rest and check how you feel.`);
       }
 
       if (notes.length === 0) {
-        return 'No live sensor values received yet. Connect via Bluetooth or USB OTG in Monitor to read BPM, AQI, and moisture content in the air.';
+        notes.push(`Current readings show BPM ${bpmVal ?? '--'}, AQI ${aqiVal ?? '--'}, moisture ${moistureVal ?? '--'}%, and temperature ${tempVal ?? '--'}°C. Stay hydrated and keep your space clean and ventilated.`);
       }
+
       return notes.join(' ');
     }
 
@@ -755,7 +862,11 @@
       if (!val) return;
       input.value = '';
       addBubble(val, 'me');
-      setTimeout(() => addBubble(buildAIReply(val), 'ai'), 150);
+      setTimeout(() => {
+        const reply = buildAIReply(val);
+        addBubble(reply, 'ai');
+        speakText(reply);
+      }, 150);
     };
 
     window.sendQuick = function(text) {
@@ -765,7 +876,44 @@
 
     window.askAboutAllReadings = function() {
       openPage('chat');
-      sendQuick('Give me precautions for current BPM, AQI, and moisture content in the air.');
+      sendQuick('Should I go outside, what should I eat, and what precautions fit the current temperature, moisture, and air quality?');
+    };
+
+    // Live Voice Input (Speech Recognition)
+    window.startVoiceInput = function() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const statusEl = document.getElementById('voiceStatus');
+      const micBtn = document.getElementById('micBtn');
+
+      if (!SpeechRec) {
+        statusEl.textContent = 'Voice input is not supported in this browser; type your question above.';
+        return;
+      }
+
+      const rec = new SpeechRec();
+      rec.lang = 'en-IN';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      micBtn.classList.add('listening');
+      statusEl.textContent = 'Listening... speak now.';
+
+      rec.onresult = (event) => {
+        const spoken = event.results[0][0].transcript;
+        document.getElementById('chatInput').value = spoken;
+        statusEl.textContent = `Heard: "${spoken}"`;
+        sendMessage();
+      };
+
+      rec.onerror = (event) => {
+        statusEl.textContent = 'Voice error: ' + event.error;
+      };
+
+      rec.onend = () => {
+        micBtn.classList.remove('listening');
+      };
+
+      rec.start();
     };
   </script>
 </body>
