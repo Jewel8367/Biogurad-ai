@@ -7,146 +7,118 @@
   <title>BioGuard AI — Powered by MedShield</title>
   <style>
     :root {
-      --bg-grad: linear-gradient(135deg, #090d16 0%, #0f1f38 45%, #0a2e2c 100%);
-      --card: rgba(255, 255, 255, 0.08);
-      --border: rgba(255, 255, 255, 0.14);
-      --emerald: #10b981;
-      --cyan: #06b6d4;
-      --blue: #3b82f6;
-      --purple: #8b5cf6;
-      --pink: #ec4899;
-      --amber: #f59e0b;
-      --rose: #f43f5e;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --slate-btn: #1e293b;
+      --blue: #1d4ed8;
+      --ok-bg: #dcfce7;
+      --ok-fg: #166534;
+      --warn-bg: #fef3c7;
+      --warn-fg: #92400e;
+      --bad-bg: #fee2e2;
+      --bad-fg: #991b1b;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     body {
       margin: 0;
       min-height: 100vh;
-      background: var(--bg-grad);
-      color: var(--text);
-      padding-bottom: 84px;
-      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 80px;
     }
 
-    /* Animated Ambient Glow Orbs */
-    .orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(70px);
-      opacity: 0.35;
-      z-index: 0;
-      pointer-events: none;
-      animation: floatOrb 8s ease-in-out infinite alternate;
-    }
-    .orb-1 { width: 240px; height: 240px; background: #10b981; top: -40px; left: -60px; }
-    .orb-2 { width: 260px; height: 260px; background: #3b82f6; bottom: 80px; right: -70px; animation-delay: 2s; }
-    .orb-3 { width: 200px; height: 200px; background: #8b5cf6; top: 40%; left: 30%; animation-delay: 4s; }
-    @keyframes floatOrb {
-      from { transform: translateY(0px) scale(1); }
-      to { transform: translateY(24px) scale(1.08); }
-    }
-
-    /* Splash Welcome Overlay */
+    /* Welcome Screen */
     #welcomeSplash {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: radial-gradient(circle at top, #132a4a 0%, #070b14 85%);
+      background: #f8fafc;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 24px;
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      transition: opacity 0.3s ease;
     }
     #welcomeSplash.hidden {
       opacity: 0;
-      transform: scale(1.04);
       pointer-events: none;
     }
-    .shield-logo {
-      width: 92px;
-      height: 92px;
-      border-radius: 28px;
-      background: linear-gradient(135deg, #10b981, #06b6d4, #6366f1);
+    .brand-mark {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: var(--teal);
+      color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 42px;
-      box-shadow: 0 0 40px rgba(16, 185, 129, 0.55);
-      margin-bottom: 16px;
-      animation: pulseGlow 2.2s infinite;
-    }
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 32px rgba(16, 185, 129, 0.5); }
-      50% { transform: scale(1.06); box-shadow: 0 0 52px rgba(6, 182, 212, 0.75); }
+      font-size: 32px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.22);
     }
     .splash-title {
-      font-size: 32px;
-      font-weight: 900;
-      margin: 0 0 6px;
-      background: linear-gradient(90deg, #34d399, #38bdf8, #c084fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .powered-tag {
-      display: inline-block;
-      font-size: 12px;
+      margin: 0 0 4px;
+      font-size: 28px;
       font-weight: 800;
-      letter-spacing: 0.6px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #7dd3fc;
+      color: var(--ink);
+    }
+    .splash-powered {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal);
       margin-bottom: 12px;
     }
     .splash-sub {
-      color: #cbd5e1;
+      max-width: 340px;
+      margin: 0 0 18px;
       font-size: 14px;
-      max-width: 320px;
       line-height: 1.5;
-      margin-bottom: 16px;
+      color: var(--muted);
     }
-    .splash-voice-row {
+    .splash-controls {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
       justify-content: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-    .voice-pill-btn {
-      border: 1px solid rgba(255, 255, 255, 0.24);
+    .outline-pill {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
       border-radius: 999px;
-      padding: 9px 15px;
+      padding: 8px 14px;
       font-size: 12px;
       font-weight: 700;
-      color: #f8fafc;
-      background: rgba(255, 255, 255, 0.1);
       cursor: pointer;
     }
     .enter-btn {
+      margin-top: 12px;
       border: none;
-      border-radius: 999px;
-      padding: 16px 34px;
-      font-size: 16px;
-      font-weight: 800;
+      border-radius: 12px;
+      padding: 15px 28px;
+      font-size: 15px;
+      font-weight: 700;
+      background: var(--teal);
       color: #fff;
-      background: linear-gradient(90deg, #10b981, #06b6d4, #3b82f6);
-      box-shadow: 0 10px 28px rgba(6, 182, 212, 0.45);
       cursor: pointer;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25);
     }
 
-    /* Voice Picker Modal */
+    /* Voice Modal */
     #voiceModal {
       position: fixed;
       inset: 0;
       z-index: 150;
-      background: rgba(4, 8, 18, 0.85);
-      backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.55);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -156,14 +128,14 @@
     .voice-sheet {
       width: 100%;
       max-width: 600px;
-      max-height: 82vh;
-      background: #0f172a;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 24px;
+      max-height: 80vh;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
       padding: 16px;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.2);
     }
     .sheet-head {
       display: flex;
@@ -171,336 +143,286 @@
       align-items: center;
       margin-bottom: 10px;
     }
-    .sheet-head h3 {
-      margin: 0;
-      font-size: 17px;
-      background: linear-gradient(90deg, #34d399, #38bdf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .close-sheet {
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      border-radius: 999px;
+    .sheet-head h3 { margin: 0; font-size: 16px; color: var(--ink); }
+    .close-btn {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 8px;
       padding: 6px 12px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
-    .gender-tabs {
+    .filter-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
       margin-bottom: 10px;
     }
-    .g-tab {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 6px;
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 8px;
       font-size: 12px;
-      font-weight: 800;
-      color: #cbd5e1;
-      background: rgba(255, 255, 255, 0.06);
+      font-weight: 700;
       cursor: pointer;
     }
-    .g-tab.active-all { background: linear-gradient(90deg, #10b981, #06b6d4); color: #fff; border: none; }
-    .g-tab.active-female { background: linear-gradient(90deg, #ec4899, #8b5cf6); color: #fff; border: none; }
-    .g-tab.active-male { background: linear-gradient(90deg, #2563eb, #06b6d4); color: #fff; border: none; }
-
+    .filter-btn.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
     .voice-list {
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding-right: 4px;
     }
     .voice-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 11px 13px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
       cursor: pointer;
       text-align: left;
+      color: var(--ink);
     }
     .voice-item.selected {
-      border-color: #34d399;
-      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--teal);
+      background: #f0fdfa;
     }
-    .v-title { font-size: 14px; font-weight: 800; color: #f8fafc; }
-    .v-meta { font-size: 11px; color: #94a3b8; margin-top: 2px; }
-    .v-tag {
+    .v-name { font-size: 14px; font-weight: 700; }
+    .v-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .v-badge {
       font-size: 11px;
-      font-weight: 800;
-      padding: 4px 9px;
+      font-weight: 700;
+      padding: 4px 8px;
       border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
       white-space: nowrap;
     }
-    .v-tag.female { background: rgba(236, 72, 153, 0.22); color: #f9a8d4; }
-    .v-tag.male { background: rgba(59, 130, 246, 0.22); color: #93c5fd; }
 
+    /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(11, 17, 30, 0.8);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
-    header h1 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 900;
-      background: linear-gradient(90deg, #34d399, #38bdf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .header-actions { display: flex; align-items: center; gap: 6px; }
-    .sound-btn {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid var(--border);
-      color: #fff;
+    .brand-group { display: flex; flex-direction: column; }
+    header h1 { margin: 0; font-size: 17px; font-weight: 800; color: var(--ink); }
+    header .sub-brand { font-size: 11px; font-weight: 600; color: var(--teal); }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .hdr-btn {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
       border-radius: 999px;
-      padding: 5px 10px;
+      padding: 6px 10px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
-    .status-badge {
+    .hdr-btn.muted-state {
+      background: var(--bad-bg);
+      border-color: #fca5a5;
+      color: var(--bad-fg);
+    }
+    .conn-pill {
       font-size: 11px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 6px 10px;
       border-radius: 999px;
-      background: rgba(244, 63, 94, 0.2);
-      color: #fda4af;
-      border: 1px solid rgba(244, 63, 94, 0.4);
+      background: var(--bad-bg);
+      color: var(--bad-fg);
     }
-    .status-badge.connected {
-      background: rgba(16, 185, 129, 0.2);
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.45);
+    .conn-pill.connected {
+      background: var(--ok-bg);
+      color: var(--ok-fg);
     }
 
-    .container { position: relative; z-index: 5; max-width: 640px; margin: 0 auto; padding: 16px; }
-    .page { display: none; animation: fadeIn 0.25s ease; }
+    /* Layout & Cards */
+    .container { max-width: 640px; margin: 0 auto; padding: 14px; }
+    .page { display: none; }
     .page.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-    .hero-banner {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(59, 130, 246, 0.25), rgba(139, 92, 246, 0.25));
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 22px;
-      padding: 20px;
-      margin-bottom: 16px;
-      backdrop-filter: blur(12px);
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
-    .hero-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.25);
-      color: #6ee7b7;
-      margin-bottom: 10px;
-    }
-    .hero-banner h2 { margin: 0 0 4px; font-size: 23px; line-height: 1.25; }
-    .hero-powered { font-size: 12px; font-weight: 700; color: #7dd3fc; margin-bottom: 10px; }
-    .hero-banner p { margin: 0 0 16px; font-size: 13.5px; color: #cbd5e1; line-height: 1.5; }
+    .card h2 { margin: 0 0 4px; font-size: 20px; }
+    .powered-line { font-size: 12px; font-weight: 700; color: var(--teal); margin-bottom: 10px; }
+    .muted-copy { margin: 0 0 14px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
 
-    .feature-grid {
+    .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
-    .mini-tile {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
       padding: 10px 6px;
       text-align: center;
-      backdrop-filter: blur(10px);
     }
-    .mini-tile .icon { font-size: 20px; margin-bottom: 4px; }
-    .mini-tile .t-title { font-size: 11px; font-weight: 700; }
-    .mini-tile .t-sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 14px;
-      backdrop-filter: blur(12px);
-    }
-    .card-pulse { border-left: 4px solid var(--rose); }
-    .card-aqi { border-left: 4px solid var(--amber); }
-    .card-moisture { border-left: 4px solid var(--cyan); }
-    .card-temp { border-left: 4px solid var(--pink); }
-
-    .card-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .ai-source-tag {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.18);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
+    .stat-box .k { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .stat-box .v { font-size: 12px; font-weight: 800; color: var(--ink); margin-top: 2px; }
 
     .btn {
       width: 100%;
       border: none;
-      border-radius: 14px;
-      padding: 14px 16px;
-      font-size: 15px;
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       margin-bottom: 10px;
       color: #fff;
-      transition: transform 0.12s;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-green { background: linear-gradient(90deg, #059669, #10b981); box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3); }
-    .btn-blue { background: linear-gradient(90deg, #2563eb, #06b6d4); box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3); }
-    .btn-purple { background: linear-gradient(90deg, #7c3aed, #ec4899); box-shadow: 0 6px 18px rgba(124, 58, 237, 0.3); }
+    .btn-teal { background: var(--teal); }
+    .btn-blue { background: var(--blue); }
+    .btn-slate { background: var(--slate-btn); }
 
-    .label { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.7px; text-transform: uppercase; }
-    .value { font-size: 36px; font-weight: 900; margin: 6px 0; }
-    .pill {
-      display: inline-block;
-      margin-top: 4px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: rgba(245, 158, 11, 0.2);
-      color: #fcd34d;
-    }
-    .pill.ok { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
-    .pill.bad { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
-    .info-text { font-size: 12px; color: var(--muted); line-height: 1.45; }
-
-    .voice-bar {
+    .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
-    .voice-toggle {
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
+    .metric-label { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .source-chip {
+      font-size: 11px;
       font-weight: 700;
-      background: rgba(16, 185, 129, 0.2);
-      color: #6ee7b7;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
       cursor: pointer;
     }
-    .voice-toggle.muted {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--muted);
+    .metric-val { font-size: 34px; font-weight: 800; margin: 6px 0; color: var(--ink); }
+    .metric-val span.unit { font-size: 16px; font-weight: 600; color: var(--muted); }
+    .status-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--warn-bg);
+      color: var(--warn-fg);
     }
+    .status-tag.ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .status-tag.bad { background: var(--bad-bg); color: var(--bad-fg); }
 
-    .chat-log {
+    /* Chat & Voice */
+    .voice-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .chat-box {
       height: 290px;
       overflow-y: auto;
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
       padding: 12px;
-      background: rgba(9, 13, 22, 0.55);
+      background: var(--surface-soft);
       margin-bottom: 10px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    .bubble {
-      padding: 10px 13px;
-      border-radius: 14px;
-      font-size: 14px;
+    .msg {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13.5px;
       line-height: 1.45;
       max-width: 88%;
     }
-    .bubble.ai { background: rgba(255, 255, 255, 0.1); border: 1px solid var(--border); align-self: flex-start; }
-    .bubble.me { background: linear-gradient(90deg, #059669, #0891b2); color: #fff; align-self: flex-end; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .msg.ai { background: #fff; border: 1px solid var(--line); color: var(--ink); align-self: flex-start; }
+    .msg.user { background: var(--teal); color: #fff; align-self: flex-end; }
+    .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .chip {
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
       border-radius: 999px;
       padding: 6px 12px;
       font-size: 12px;
       font-weight: 600;
-      background: rgba(255, 255, 255, 0.08);
-      color: #e2e8f0;
       cursor: pointer;
     }
-    .input-row { display: flex; gap: 8px; }
-    .input-row input {
+    .composer { display: flex; gap: 8px; }
+    .composer input {
       flex: 1;
-      padding: 12px;
-      border: 1px solid var(--border);
+      padding: 11px 12px;
+      border: 1px solid var(--line);
       border-radius: 12px;
-      background: rgba(15, 23, 42, 0.8);
-      color: #fff;
       font-size: 14px;
+      background: #fff;
+      color: var(--ink);
     }
     .mic-btn {
-      padding: 0 13px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
       border-radius: 12px;
-      background: linear-gradient(90deg, #7c3aed, #ec4899);
-      color: #fff;
+      padding: 0 13px;
       font-size: 16px;
-      font-weight: 800;
       cursor: pointer;
     }
     .mic-btn.listening {
-      animation: pulseGlow 1s infinite;
-      outline: 2px solid #38bdf8;
-    }
-    .input-row button.send-btn {
-      padding: 0 16px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(90deg, #10b981, #06b6d4);
+      background: var(--teal);
       color: #fff;
-      font-weight: 800;
+      border-color: var(--teal);
+    }
+    .send-btn {
+      border: none;
+      background: var(--teal);
+      color: #fff;
+      border-radius: 12px;
+      padding: 0 16px;
+      font-weight: 700;
       cursor: pointer;
     }
+    .small-note { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
 
-    .bottom-nav {
+    /* Bottom Nav */
+    nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       z-index: 25;
-      background: rgba(11, 17, 30, 0.9);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
+      background: var(--surface);
+      border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-around;
-      padding: 10px 0;
+      padding: 8px 0;
     }
-    .bottom-nav button {
+    nav button {
       background: none;
       border: none;
       font-size: 12px;
@@ -508,189 +430,171 @@
       color: var(--muted);
       cursor: pointer;
       padding: 6px 14px;
-      border-radius: 999px;
+      border-radius: 10px;
     }
-    .bottom-nav button.active {
-      color: #fff;
-      background: rgba(16, 185, 129, 0.25);
+    nav button.active {
+      color: var(--teal);
+      background: #f0fdfa;
     }
   </style>
 </head>
 <body>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-
-  <!-- COLORFUL WELCOME SPLASH -->
+  <!-- WELCOME SCREEN -->
   <div id="welcomeSplash">
-    <div class="shield-logo">🛡️</div>
+    <div class="brand-mark">🛡️</div>
     <h1 class="splash-title">BioGuard AI</h1>
-    <div class="powered-tag">⚡ Powered by MedShield</div>
+    <div class="splash-powered">Powered by MedShield</div>
     <p class="splash-sub">
-      Arduino Pulse &amp; Air Quality + AI-Acquired Live Temperature &amp; Air Moisture Protection
+      Health, air quality, and environment guidance using Arduino (Pulse &amp; AQI) with automatic surrounding temperature and air moisture.
     </p>
-    <div class="splash-voice-row">
-      <button class="voice-pill-btn" onclick="openVoiceModal()">🎭 Choose Male / Female Voice (32)</button>
-      <button class="voice-pill-btn" onclick="playWelcomeSound()">🔊 Test Sound</button>
+    <div class="splash-controls">
+      <button class="outline-pill" onclick="openVoiceModal()">Voices (32)</button>
+      <button class="outline-pill" onclick="playWelcomeSound()">Test Sound</button>
+      <button id="splashMuteBtn" class="outline-pill" onclick="toggleMute()">Unmuted</button>
     </div>
-    <div id="splashVoiceName" class="info-text" style="margin-bottom:18px">Selected: Aria — Warm Care (Female)</div>
-    <button class="enter-btn" onclick="startExperience()">Tap to Enter BioGuard AI ✨</button>
+    <div id="splashVoiceName" class="small-note" style="margin-top:8px">Voice: Aria — Warm Care (Female)</div>
+    <button class="enter-btn" onclick="startExperience()">Enter BioGuard AI</button>
   </div>
 
-  <!-- MALE & FEMALE VOICE PICKER MODAL -->
+  <!-- VOICE LIST MODAL -->
   <div id="voiceModal" onclick="if(event.target===this)closeVoiceModal()">
     <div class="voice-sheet">
       <div class="sheet-head">
-        <h3>🎭 Select AI Voice (Male &amp; Female)</h3>
-        <button class="close-sheet" onclick="closeVoiceModal()">Done ✓</button>
+        <h3>Select Voice (Male &amp; Female)</h3>
+        <button class="close-btn" onclick="closeVoiceModal()">Done</button>
       </div>
-      <div class="gender-tabs">
-        <button id="tabAll" class="g-tab active-all" onclick="filterVoices('all')">All (32)</button>
-        <button id="tabFemale" class="g-tab" onclick="filterVoices('female')">👩 Female (16)</button>
-        <button id="tabMale" class="g-tab" onclick="filterVoices('male')">👨 Male (16)</button>
+      <div class="filter-row">
+        <button id="tabAll" class="filter-btn active" onclick="filterVoices('all')">All (32)</button>
+        <button id="tabFemale" class="filter-btn" onclick="filterVoices('female')">Female (16)</button>
+        <button id="tabMale" class="filter-btn" onclick="filterVoices('male')">Male (16)</button>
       </div>
       <div id="voiceListContainer" class="voice-list"></div>
     </div>
   </div>
 
+  <!-- TOP HEADER -->
   <header>
-    <h1>🛡️ BioGuard AI</h1>
+    <div class="brand-group">
+      <h1>BioGuard AI</h1>
+      <span class="sub-brand">Powered by MedShield</span>
+    </div>
     <div class="header-actions">
-      <button class="sound-btn" onclick="openVoiceModal()" title="Choose Male or Female Voice">🎭 Voices</button>
-      <button class="sound-btn" onclick="playWelcomeSound()" title="Replay welcome sound">🔊</button>
-      <span id="connBadge" class="status-badge">Not Connected</span>
+      <button class="hdr-btn" onclick="openVoiceModal()">Voices</button>
+      <button id="headerMuteBtn" class="hdr-btn" onclick="toggleMute()">Mute</button>
+      <span id="connBadge" class="conn-pill">Not Connected</span>
     </div>
   </header>
 
   <div class="container">
     <!-- HOME -->
     <section id="page-home" class="page active">
-      <div class="hero-banner">
-        <span class="hero-tag">● Live Bio-Environment Shield</span>
-        <h2>Welcome to BioGuard AI</h2>
-        <div class="hero-powered">Powered by MedShield</div>
-        <p>
-          Reads Pulse &amp; Gas AQI from Arduino (<b>Bluetooth</b> / <b>USB OTG</b>) while <b>AI automatically acquires</b> live surrounding temperature and air moisture—no extra climate sensor required!
+      <div class="card">
+        <h2>BioGuard AI</h2>
+        <div class="powered-line">Powered by MedShield</div>
+        <p class="muted-copy">
+          Connect your Arduino via <b>Bluetooth</b> or <b>USB OTG</b> for Pulse and AQI, while surrounding temperature and air moisture are acquired automatically.
         </p>
-        <button class="btn btn-green" onclick="openPage('monitor')">🚀 Open Live Sensor Monitor</button>
-        <button class="btn btn-blue" onclick="openPage('monitor')">🔵 Connect Bluetooth / USB</button>
-        <button class="btn btn-purple" onclick="openPage('chat')">🎙️ Open Voice &amp; AI Assistant</button>
+        <button class="btn btn-teal" onclick="openPage('monitor')">Open Monitor</button>
+        <button class="btn btn-blue" onclick="openPage('monitor')">Connect Bluetooth / USB</button>
+        <button class="btn btn-slate" onclick="openPage('chat')">Open Voice AI Chat</button>
       </div>
 
-      <div class="feature-grid">
-        <div class="mini-tile">
-          <div class="icon">❤️</div>
-          <div class="t-title">Pulse</div>
-          <div class="t-sub">Arduino A0</div>
-        </div>
-        <div class="mini-tile">
-          <div class="icon">🌫️</div>
-          <div class="t-title">Air AQI</div>
-          <div class="t-sub">Arduino A1</div>
-        </div>
-        <div class="mini-tile">
-          <div class="icon">💧</div>
-          <div class="t-title">Moisture</div>
-          <div class="t-sub">AI Auto %</div>
-        </div>
-        <div class="mini-tile">
-          <div class="icon">🌡️</div>
-          <div class="t-title">Temp</div>
-          <div class="t-sub">AI Auto °C</div>
-        </div>
+      <div class="grid-4">
+        <div class="stat-box"><div class="k">Pulse</div><div class="v">A0</div></div>
+        <div class="stat-box"><div class="k">Air AQI</div><div class="v">A1</div></div>
+        <div class="stat-box"><div class="k">Moisture</div><div class="v">AI Auto</div></div>
+        <div class="stat-box"><div class="k">Temp</div><div class="v">AI Auto</div></div>
       </div>
     </section>
 
     <!-- MONITOR -->
     <section id="page-monitor" class="page">
       <div class="card">
-        <button id="btConnectBtn" class="btn btn-blue" onclick="toggleBluetooth()">🔵 Connect via Bluetooth</button>
-        <button id="usbConnectBtn" class="btn btn-green" onclick="toggleUSB()">🔌 Connect via USB OTG</button>
-        <div id="connStatusText" class="info-text">
-          Arduino connects for Pulse (A0) &amp; MQ-2 AQI (A1). Temperature &amp; Moisture are fetched automatically by AI.
+        <button id="btConnectBtn" class="btn btn-blue" onclick="toggleBluetooth()">Connect via Bluetooth</button>
+        <button id="usbConnectBtn" class="btn btn-teal" onclick="toggleUSB()">Connect via USB OTG</button>
+        <div id="connStatusText" class="small-note">
+          Arduino sends Pulse (A0) and AQI (A1). Temperature and air moisture are acquired automatically.
         </div>
       </div>
 
-      <div class="card card-pulse">
-        <div class="card-top-row">
-          <div class="label">❤️ Pulse Rate Sensor (A0)</div>
-          <span class="ai-source-tag">Arduino Hardware</span>
+      <div class="card">
+        <div class="card-top">
+          <div class="metric-label">Pulse Rate (A0)</div>
+          <span class="source-chip">Arduino</span>
         </div>
-        <div class="value"><span id="bpmDisplay">--</span> <span style="font-size:18px;color:#fda4af">BPM</span></div>
-        <div id="bpmPill" class="pill">Waiting for Arduino</div>
+        <div class="metric-val"><span id="bpmDisplay">--</span> <span class="unit">BPM</span></div>
+        <div id="bpmPill" class="status-tag">Waiting for Arduino</div>
       </div>
 
-      <div class="card card-aqi">
-        <div class="card-top-row">
-          <div class="label">🌫️ Air Quality &amp; Gas (A1)</div>
-          <span class="ai-source-tag">Arduino Hardware</span>
+      <div class="card">
+        <div class="card-top">
+          <div class="metric-label">Air Quality &amp; Gas (A1)</div>
+          <span class="source-chip">Arduino</span>
         </div>
-        <div class="value"><span id="aqiDisplay">--</span> <span style="font-size:18px;color:#fcd34d">AQI</span></div>
-        <div id="aqiPill" class="pill">Waiting for Arduino</div>
+        <div class="metric-val"><span id="aqiDisplay">--</span> <span class="unit">AQI</span></div>
+        <div id="aqiPill" class="status-tag">Waiting for Arduino</div>
       </div>
 
-      <div class="card card-moisture">
-        <div class="card-top-row">
-          <div class="label">💧 Moisture Content in Air</div>
-          <button class="sound-btn" onclick="acquireClimateByAI(true)">🤖 AI Auto-Sync</button>
+      <div class="card">
+        <div class="card-top">
+          <div class="metric-label">Moisture Content in Air</div>
+          <button class="source-chip" onclick="acquireClimateByAI(true)">Sync AI</button>
         </div>
-        <div class="value"><span id="moistureDisplay">--</span> <span style="font-size:18px;color:#67e8f9">%</span></div>
-        <div id="moisturePill" class="pill">Acquiring via AI...</div>
+        <div class="metric-val"><span id="moistureDisplay">--</span> <span class="unit">%</span></div>
+        <div id="moisturePill" class="status-tag">Acquiring via AI...</div>
       </div>
 
-      <div class="card card-temp">
-        <div class="card-top-row">
-          <div class="label">🌡️ Surrounding Temperature</div>
-          <span id="climateLocationTag" class="ai-source-tag">AI Live Climate</span>
+      <div class="card">
+        <div class="card-top">
+          <div class="metric-label">Surrounding Temperature</div>
+          <span id="climateLocationTag" class="source-chip">AI Auto</span>
         </div>
-        <div class="value"><span id="tempDisplay">--</span> <span style="font-size:18px;color:#f9a8d4">°C</span></div>
-        <div id="tempPill" class="pill">Acquiring via AI...</div>
+        <div class="metric-val"><span id="tempDisplay">--</span> <span class="unit">°C</span></div>
+        <div id="tempPill" class="status-tag">Acquiring via AI...</div>
       </div>
 
-      <button class="btn btn-purple" onclick="askAboutAllReadings()">✨ Get Precautions (Food &amp; Going Outside) →</button>
+      <button class="btn btn-slate" onclick="askAboutAllReadings()">Get Precautions &amp; Advice</button>
     </section>
 
-    <!-- AI CHAT & LIVE VOICE -->
+    <!-- AI CHAT -->
     <section id="page-chat" class="page">
       <div class="card">
-        <div class="voice-bar">
-          <div id="sensorSummary" class="info-text">
+        <div class="voice-toolbar">
+          <div id="sensorSummary" class="small-note" style="margin-top:0">
             BPM: -- | AQI: -- | Moisture: --% | Temp: --°C
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button class="sound-btn" onclick="openVoiceModal()">🎭 Voice List (32)</button>
-            <button id="autoVoiceBtn" class="voice-toggle" onclick="toggleAutoSpeak()">🔊 Voice Replies: ON</button>
+            <button class="hdr-btn" onclick="openVoiceModal()">Voices (32)</button>
+            <button id="chatMuteBtn" class="hdr-btn" onclick="toggleMute()">Mute</button>
           </div>
         </div>
 
-        <div id="chatLog" class="chat-log">
-          <div class="bubble ai">
-            Welcome to BioGuard AI, powered by MedShield! I automatically acquire local temperature and air moisture myself—ask me whether to go outside, what to eat, or tap <b>🎤</b> to talk live.
+        <div id="chatLog" class="chat-box">
+          <div class="msg ai">
+            Welcome to BioGuard AI, powered by MedShield. Ask whether to go outside, what to eat or drink, or tap the mic to speak.
           </div>
         </div>
 
-        <div class="chips">
-          <button class="chip" onclick="sendQuick('Should I go outside right now based on temperature, moisture, and air quality?')">🚶 Go outside?</button>
-          <button class="chip" onclick="sendQuick('What should I eat and drink right now for the temperature and moisture?')">🍲 What to eat?</button>
-          <button class="chip" onclick="sendQuick('How is moisture and temperature around affecting me?')">💧🌡️ Climate check</button>
+        <div class="quick-chips">
+          <button class="chip" onclick="sendQuick('Should I go outside right now based on temperature, moisture, and air quality?')">Go outside?</button>
+          <button class="chip" onclick="sendQuick('What should I eat and drink right now for the temperature and moisture?')">What to eat?</button>
+          <button class="chip" onclick="sendQuick('How is moisture and temperature around affecting me?')">Climate check</button>
         </div>
 
-        <div class="input-row">
-          <input id="chatInput" type="text" placeholder="Ask or tap mic to speak live..." onkeydown="if(event.key==='Enter')sendMessage()" />
-          <button id="micBtn" class="mic-btn" onclick="startVoiceInput()" title="Speak live">🎤</button>
+        <div class="composer">
+          <input id="chatInput" type="text" placeholder="Type a question or use mic..." onkeydown="if(event.key==='Enter')sendMessage()" />
+          <button id="micBtn" class="mic-btn" onclick="startVoiceInput()" title="Speak">🎤</button>
           <button class="send-btn" onclick="sendMessage()">Send</button>
         </div>
-        <div id="voiceStatus" class="info-text" style="margin-top:6px">
-          Tip: Tap 🎤 to speak your question aloud.
-        </div>
+        <div id="voiceStatus" class="small-note">Tap the mic to speak your question.</div>
       </div>
     </section>
   </div>
 
-  <nav class="bottom-nav">
-    <button id="nav-home" class="active" onclick="openPage('home')">🏠 Home</button>
-    <button id="nav-monitor" onclick="openPage('monitor')">📡 Monitor</button>
-    <button id="nav-chat" onclick="openPage('chat')">🎙️ Voice AI</button>
+  <nav>
+    <button id="nav-home" class="active" onclick="openPage('home')">Home</button>
+    <button id="nav-monitor" onclick="openPage('monitor')">Monitor</button>
+    <button id="nav-chat" onclick="openPage('chat')">AI Chat</button>
   </nav>
 
   <script type="module">
@@ -704,43 +608,42 @@
     let moistureVal = null;
     let tempVal = null;
     let climateSourceLabel = 'Local Area';
-    let autoSpeak = true;
+    let isMuted = false;
 
-    // 32 Distinct Male & Female Voice Profiles (16 Female + 16 Male)
     const VOICE_CATALOG = [
-      { id: 'f1',  name: 'Aria — Warm Care',          gender: 'female', lang: 'en-US', pitch: 1.24, rate: 1.00, hints: ['female', 'samantha', 'aria', 'zira', 'jenny'] },
-      { id: 'f2',  name: 'Meera — Indian Guide',      gender: 'female', lang: 'en-IN', pitch: 1.22, rate: 0.98, hints: ['india', 'heera', 'veena', 'female'] },
-      { id: 'f3',  name: 'Clara — British Medic',     gender: 'female', lang: 'en-GB', pitch: 1.18, rate: 0.96, hints: ['uk english female', 'serena', 'hazel', 'libby'] },
-      { id: 'f4',  name: 'Nova — Energetic Spark',    gender: 'female', lang: 'en-US', pitch: 1.42, rate: 1.12, hints: ['female', 'ava', 'sara'] },
-      { id: 'f5',  name: 'Sienna — Aussie Breeze',    gender: 'female', lang: 'en-AU', pitch: 1.20, rate: 1.02, hints: ['australia', 'karen', 'natasha', 'female'] },
-      { id: 'f6',  name: 'Maya — Soft Wellness',      gender: 'female', lang: 'en-IN', pitch: 1.30, rate: 0.92, hints: ['india', 'female'] },
-      { id: 'f7',  name: 'Elena — Clear Clinical',    gender: 'female', lang: 'en-GB', pitch: 1.12, rate: 1.04, hints: ['uk english female', 'female'] },
-      { id: 'f8',  name: 'Chloe — Friendly Nurse',    gender: 'female', lang: 'en-CA', pitch: 1.28, rate: 1.00, hints: ['canada', 'female'] },
-      { id: 'f9',  name: 'Zara — Crisp Alert',        gender: 'female', lang: 'en-US', pitch: 1.35, rate: 1.10, hints: ['female'] },
-      { id: 'f10', name: 'Nadia — Calm Soother',      gender: 'female', lang: 'en-IE', pitch: 1.16, rate: 0.90, hints: ['ireland', 'moira', 'female'] },
-      { id: 'f11', name: 'Diya — Bright Assistant',   gender: 'female', lang: 'en-IN', pitch: 1.38, rate: 1.06, hints: ['india', 'female'] },
-      { id: 'f12', name: 'Grace — Gentle Advisor',    gender: 'female', lang: 'en-NZ', pitch: 1.20, rate: 0.95, hints: ['zealand', 'female'] },
-      { id: 'f13', name: 'Luna — Evening Calm',       gender: 'female', lang: 'en-US', pitch: 1.10, rate: 0.88, hints: ['female'] },
-      { id: 'f14', name: 'Freya — Nordic Precision',  gender: 'female', lang: 'en-GB', pitch: 1.26, rate: 1.03, hints: ['uk english female', 'female'] },
-      { id: 'f15', name: 'Kavya — South Shield',      gender: 'female', lang: 'en-IN', pitch: 1.15, rate: 0.97, hints: ['india', 'female'] },
-      { id: 'f16', name: 'Ruby — Rapid Responder',    gender: 'female', lang: 'en-AU', pitch: 1.36, rate: 1.14, hints: ['australia', 'female'] },
+      { id: 'f1',  name: 'Aria — Warm Care',         gender: 'female', lang: 'en-US', pitch: 1.24, rate: 1.00, hints: ['female', 'samantha', 'aria', 'zira', 'jenny'] },
+      { id: 'f2',  name: 'Meera — Indian Guide',     gender: 'female', lang: 'en-IN', pitch: 1.22, rate: 0.98, hints: ['india', 'heera', 'veena', 'female'] },
+      { id: 'f3',  name: 'Clara — British Medic',    gender: 'female', lang: 'en-GB', pitch: 1.18, rate: 0.96, hints: ['uk english female', 'serena', 'hazel', 'libby'] },
+      { id: 'f4',  name: 'Nova — Energetic Spark',   gender: 'female', lang: 'en-US', pitch: 1.42, rate: 1.12, hints: ['female', 'ava', 'sara'] },
+      { id: 'f5',  name: 'Sienna — Aussie Breeze',   gender: 'female', lang: 'en-AU', pitch: 1.20, rate: 1.02, hints: ['australia', 'karen', 'natasha', 'female'] },
+      { id: 'f6',  name: 'Maya — Soft Wellness',     gender: 'female', lang: 'en-IN', pitch: 1.30, rate: 0.92, hints: ['india', 'female'] },
+      { id: 'f7',  name: 'Elena — Clear Clinical',   gender: 'female', lang: 'en-GB', pitch: 1.12, rate: 1.04, hints: ['uk english female', 'female'] },
+      { id: 'f8',  name: 'Chloe — Friendly Nurse',   gender: 'female', lang: 'en-CA', pitch: 1.28, rate: 1.00, hints: ['canada', 'female'] },
+      { id: 'f9',  name: 'Zara — Crisp Alert',       gender: 'female', lang: 'en-US', pitch: 1.35, rate: 1.10, hints: ['female'] },
+      { id: 'f10', name: 'Nadia — Calm Soother',     gender: 'female', lang: 'en-IE', pitch: 1.16, rate: 0.90, hints: ['ireland', 'moira', 'female'] },
+      { id: 'f11', name: 'Diya — Bright Assistant',  gender: 'female', lang: 'en-IN', pitch: 1.38, rate: 1.06, hints: ['india', 'female'] },
+      { id: 'f12', name: 'Grace — Gentle Advisor',   gender: 'female', lang: 'en-NZ', pitch: 1.20, rate: 0.95, hints: ['zealand', 'female'] },
+      { id: 'f13', name: 'Luna — Evening Calm',      gender: 'female', lang: 'en-US', pitch: 1.10, rate: 0.88, hints: ['female'] },
+      { id: 'f14', name: 'Freya — Nordic Precision', gender: 'female', lang: 'en-GB', pitch: 1.26, rate: 1.03, hints: ['uk english female', 'female'] },
+      { id: 'f15', name: 'Kavya — South Shield',     gender: 'female', lang: 'en-IN', pitch: 1.15, rate: 0.97, hints: ['india', 'female'] },
+      { id: 'f16', name: 'Ruby — Rapid Responder',   gender: 'female', lang: 'en-AU', pitch: 1.36, rate: 1.14, hints: ['australia', 'female'] },
 
-      { id: 'm1',  name: 'Liam — MedShield Lead',     gender: 'male',   lang: 'en-US', pitch: 0.82, rate: 0.98, hints: ['male', 'david', 'mark', 'guy', 'alex'] },
-      { id: 'm2',  name: 'Arjun — Indian Sentinel',   gender: 'male',   lang: 'en-IN', pitch: 0.84, rate: 0.98, hints: ['india', 'ravi', 'prabhat', 'male'] },
-      { id: 'm3',  name: 'Arthur — British Doctor',   gender: 'male',   lang: 'en-GB', pitch: 0.80, rate: 0.95, hints: ['uk english male', 'daniel', 'george', 'ryan'] },
-      { id: 'm4',  name: 'Titan — Deep Guardian',     gender: 'male',   lang: 'en-US', pitch: 0.66, rate: 0.88, hints: ['male', 'david'] },
-      { id: 'm5',  name: 'Noah — Aussie Ranger',      gender: 'male',   lang: 'en-AU', pitch: 0.85, rate: 1.02, hints: ['australia', 'lee', 'william', 'male'] },
-      { id: 'm6',  name: 'Rohan — Calm Specialist',   gender: 'male',   lang: 'en-IN', pitch: 0.78, rate: 0.92, hints: ['india', 'male'] },
-      { id: 'm7',  name: 'Oliver — Oxford Analyst',   gender: 'male',   lang: 'en-GB', pitch: 0.88, rate: 1.04, hints: ['uk english male', 'male'] },
-      { id: 'm8',  name: 'Ethan — Field Medic',       gender: 'male',   lang: 'en-CA', pitch: 0.84, rate: 1.00, hints: ['canada', 'liam', 'male'] },
-      { id: 'm9',  name: 'Atlas — Heavy Bass AI',     gender: 'male',   lang: 'en-US', pitch: 0.60, rate: 0.85, hints: ['male'] },
-      { id: 'm10', name: 'Connor — Irish Advisor',    gender: 'male',   lang: 'en-IE', pitch: 0.86, rate: 0.96, hints: ['ireland', 'connor', 'male'] },
-      { id: 'm11', name: 'Vikram — Tactical Alert',   gender: 'male',   lang: 'en-IN', pitch: 0.90, rate: 1.08, hints: ['india', 'male'] },
-      { id: 'm12', name: 'Lucas — Steady Support',    gender: 'male',   lang: 'en-NZ', pitch: 0.80, rate: 0.94, hints: ['zealand', 'mitchell', 'male'] },
-      { id: 'm13', name: 'Orion — Night Watch',       gender: 'male',   lang: 'en-US', pitch: 0.72, rate: 0.90, hints: ['male'] },
-      { id: 'm14', name: 'Henry — Royal Guard',       gender: 'male',   lang: 'en-GB', pitch: 0.76, rate: 0.93, hints: ['uk english male', 'male'] },
-      { id: 'm15', name: 'Dev — Kerala Care',         gender: 'male',   lang: 'en-IN', pitch: 0.82, rate: 0.96, hints: ['india', 'male'] },
-      { id: 'm16', name: 'Max — Fast Responder',      gender: 'male',   lang: 'en-AU', pitch: 0.92, rate: 1.12, hints: ['australia', 'male'] }
+      { id: 'm1',  name: 'Liam — MedShield Lead',    gender: 'male',   lang: 'en-US', pitch: 0.82, rate: 0.98, hints: ['male', 'david', 'mark', 'guy', 'alex'] },
+      { id: 'm2',  name: 'Arjun — Indian Sentinel',  gender: 'male',   lang: 'en-IN', pitch: 0.84, rate: 0.98, hints: ['india', 'ravi', 'prabhat', 'male'] },
+      { id: 'm3',  name: 'Arthur — British Doctor',  gender: 'male',   lang: 'en-GB', pitch: 0.80, rate: 0.95, hints: ['uk english male', 'daniel', 'george', 'ryan'] },
+      { id: 'm4',  name: 'Titan — Deep Guardian',    gender: 'male',   lang: 'en-US', pitch: 0.66, rate: 0.88, hints: ['male', 'david'] },
+      { id: 'm5',  name: 'Noah — Aussie Ranger',     gender: 'male',   lang: 'en-AU', pitch: 0.85, rate: 1.02, hints: ['australia', 'lee', 'william', 'male'] },
+      { id: 'm6',  name: 'Rohan — Calm Specialist',  gender: 'male',   lang: 'en-IN', pitch: 0.78, rate: 0.92, hints: ['india', 'male'] },
+      { id: 'm7',  name: 'Oliver — Oxford Analyst',  gender: 'male',   lang: 'en-GB', pitch: 0.88, rate: 1.04, hints: ['uk english male', 'male'] },
+      { id: 'm8',  name: 'Ethan — Field Medic',      gender: 'male',   lang: 'en-CA', pitch: 0.84, rate: 1.00, hints: ['canada', 'liam', 'male'] },
+      { id: 'm9',  name: 'Atlas — Heavy Bass AI',    gender: 'male',   lang: 'en-US', pitch: 0.60, rate: 0.85, hints: ['male'] },
+      { id: 'm10', name: 'Connor — Irish Advisor',   gender: 'male',   lang: 'en-IE', pitch: 0.86, rate: 0.96, hints: ['ireland', 'connor', 'male'] },
+      { id: 'm11', name: 'Vikram — Tactical Alert',  gender: 'male',   lang: 'en-IN', pitch: 0.90, rate: 1.08, hints: ['india', 'male'] },
+      { id: 'm12', name: 'Lucas — Steady Support',   gender: 'male',   lang: 'en-NZ', pitch: 0.80, rate: 0.94, hints: ['zealand', 'mitchell', 'male'] },
+      { id: 'm13', name: 'Orion — Night Watch',      gender: 'male',   lang: 'en-US', pitch: 0.72, rate: 0.90, hints: ['male'] },
+      { id: 'm14', name: 'Henry — Royal Guard',      gender: 'male',   lang: 'en-GB', pitch: 0.76, rate: 0.93, hints: ['uk english male', 'male'] },
+      { id: 'm15', name: 'Dev — Kerala Care',        gender: 'male',   lang: 'en-IN', pitch: 0.82, rate: 0.96, hints: ['india', 'male'] },
+      { id: 'm16', name: 'Max — Fast Responder',     gender: 'male',   lang: 'en-AU', pitch: 0.92, rate: 1.12, hints: ['australia', 'male'] }
     ];
 
     let selectedVoiceProfile = VOICE_CATALOG[0];
@@ -752,6 +655,32 @@
     let usbPort = null;
     let usbReading = false;
     let incomingBuffer = '';
+
+    function syncMuteButtons() {
+      const hdrBtn = document.getElementById('headerMuteBtn');
+      const chatBtn = document.getElementById('chatMuteBtn');
+      const splashBtn = document.getElementById('splashMuteBtn');
+      if (hdrBtn) {
+        hdrBtn.textContent = isMuted ? 'Unmute' : 'Mute';
+        hdrBtn.classList.toggle('muted-state', isMuted);
+      }
+      if (chatBtn) {
+        chatBtn.textContent = isMuted ? 'Unmute' : 'Mute';
+        chatBtn.classList.toggle('muted-state', isMuted);
+      }
+      if (splashBtn) {
+        splashBtn.textContent = isMuted ? 'Muted' : 'Unmuted';
+        splashBtn.classList.toggle('muted-state', isMuted);
+      }
+    }
+
+    window.toggleMute = function() {
+      isMuted = !isMuted;
+      if (isMuted && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      syncMuteButtons();
+    };
 
     function refreshSystemVoices() {
       if ('speechSynthesis' in window) {
@@ -787,10 +716,10 @@
         return `
           <button class="voice-item ${isSel ? 'selected' : ''}" onclick="selectVoiceById('${v.id}')">
             <div>
-              <div class="v-title">${v.name}</div>
-              <div class="v-meta">Accent: ${v.lang} • Pitch: ${v.pitch.toFixed(2)} • Speed: ${v.rate.toFixed(2)}</div>
+              <div class="v-name">${v.name}</div>
+              <div class="v-meta">${v.lang} • Pitch ${v.pitch.toFixed(2)} • Speed ${v.rate.toFixed(2)}</div>
             </div>
-            <span class="v-tag ${v.gender}">${v.gender === 'female' ? '👩 Female' : '👨 Male'}</span>
+            <span class="v-badge">${v.gender === 'female' ? 'Female' : 'Male'}</span>
           </button>
         `;
       }).join('');
@@ -798,9 +727,9 @@
 
     window.filterVoices = function(filter) {
       currentFilter = filter;
-      document.getElementById('tabAll').className = 'g-tab' + (filter === 'all' ? ' active-all' : '');
-      document.getElementById('tabFemale').className = 'g-tab' + (filter === 'female' ? ' active-female' : '');
-      document.getElementById('tabMale').className = 'g-tab' + (filter === 'male' ? ' active-male' : '');
+      document.getElementById('tabAll').classList.toggle('active', filter === 'all');
+      document.getElementById('tabFemale').classList.toggle('active', filter === 'female');
+      document.getElementById('tabMale').classList.toggle('active', filter === 'male');
       renderVoiceList();
     };
 
@@ -819,14 +748,15 @@
       selectedVoiceProfile = found;
       const labelEl = document.getElementById('splashVoiceName');
       if (labelEl) {
-        labelEl.textContent = `Selected: ${found.name} (${found.gender === 'female' ? 'Female' : 'Male'})`;
+        labelEl.textContent = `Voice: ${found.name} (${found.gender === 'female' ? 'Female' : 'Male'})`;
       }
       renderVoiceList();
       speakText(`Welcome to BioGuard AI, powered by MedShield. Voice set to ${found.name.split('—')[0].trim()}.`, true);
     };
 
-    function speakText(text, force = false) {
-      if ((!autoSpeak && !force) || !('speechSynthesis' in window)) return;
+    function speakText(text, forcePreview = false) {
+      if (isMuted && !forcePreview) return;
+      if (!('speechSynthesis' in window)) return;
       try {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
@@ -839,30 +769,28 @@
       } catch (_) {}
     }
 
-    // Futuristic Welcome Chime + Voice ("Welcome to BioGuard AI, powered by MedShield")
     window.playWelcomeSound = function() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const notes = selectedVoiceProfile.gender === 'male'
-          ? [392.00, 493.88, 587.33, 783.99]
-          : [523.25, 659.25, 783.99, 1046.5];
-        notes.forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = selectedVoiceProfile.gender === 'male' ? 'triangle' : 'sine';
-          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.11);
-          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.11);
-          gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + idx * 0.11 + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.11 + 0.42);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + idx * 0.11);
-          osc.stop(ctx.currentTime + idx * 0.11 + 0.45);
-        });
-      } catch (_) {}
-
-      speakText('Welcome to BioGuard AI, powered by MedShield', true);
+      if (!isMuted) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AudioCtx();
+          const notes = [523.25, 659.25, 783.99];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.12);
+            gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.1, ctx.currentTime + idx * 0.12 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.12 + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + idx * 0.12);
+            osc.stop(ctx.currentTime + idx * 0.12 + 0.38);
+          });
+        } catch (_) {}
+      }
+      speakText('Welcome to BioGuard AI, powered by MedShield');
     };
 
     window.startExperience = function() {
@@ -871,19 +799,9 @@
       acquireClimateByAI(false);
     };
 
-    window.toggleAutoSpeak = function() {
-      autoSpeak = !autoSpeak;
-      const btn = document.getElementById('autoVoiceBtn');
-      btn.textContent = autoSpeak ? '🔊 Voice Replies: ON' : '🔇 Voice Replies: OFF';
-      btn.classList.toggle('muted', !autoSpeak);
-      if (!autoSpeak && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-    };
-
     window.openPage = function(page) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
       document.getElementById('page-' + page).classList.add('active');
       document.getElementById('nav-' + page).classList.add('active');
     };
@@ -900,13 +818,13 @@
         const pill = document.getElementById('moisturePill');
         if (moistureVal < 30) {
           pill.textContent = `Dry Air (${sourceLabel})`;
-          pill.className = 'pill';
+          pill.className = 'status-tag';
         } else if (moistureVal <= 65) {
           pill.textContent = `Comfortable Moisture (${sourceLabel})`;
-          pill.className = 'pill ok';
+          pill.className = 'status-tag ok';
         } else {
-          pill.textContent = `High Air Moisture / Humid (${sourceLabel})`;
-          pill.className = 'pill bad';
+          pill.textContent = `High Air Moisture (${sourceLabel})`;
+          pill.className = 'status-tag bad';
         }
       }
 
@@ -915,23 +833,22 @@
         document.getElementById('tempDisplay').textContent = tempVal;
         const pill = document.getElementById('tempPill');
         if (tempVal > 33) {
-          pill.textContent = `Hot Weather (${sourceLabel})`;
-          pill.className = 'pill bad';
+          pill.textContent = `Warm Weather (${sourceLabel})`;
+          pill.className = 'status-tag bad';
         } else if (tempVal < 18) {
           pill.textContent = `Cool Weather (${sourceLabel})`;
-          pill.className = 'pill';
+          pill.className = 'status-tag';
         } else {
           pill.textContent = `Comfortable Temp (${sourceLabel})`;
-          pill.className = 'pill ok';
+          pill.className = 'status-tag ok';
         }
       }
 
       const locTag = document.getElementById('climateLocationTag');
-      if (locTag) locTag.textContent = `AI Auto: ${sourceLabel}`;
+      if (locTag) locTag.textContent = `AI: ${sourceLabel}`;
       updateSummaryBanner();
     }
 
-    // AI Self-Acquisition of Surrounding Temperature & Air Moisture (No External Hardware Needed)
     async function fetchOpenMeteo(lat, lon, label) {
       const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m`;
       const res = await fetch(url);
@@ -944,20 +861,19 @@
     }
 
     window.acquireClimateByAI = async function(announce = false) {
-      document.getElementById('moisturePill').textContent = 'AI acquiring air moisture...';
+      document.getElementById('moisturePill').textContent = 'AI acquiring moisture...';
       document.getElementById('tempPill').textContent = 'AI acquiring temperature...';
 
       const tryFallback = async () => {
         try {
-          // IP-based fallback or regional baseline if GPS permission is denied/offline
           const ipRes = await fetch('https://ipapi.co/json/');
           if (ipRes.ok) {
             const ipData = await ipRes.json();
             if (ipData.latitude && ipData.longitude) {
-              const place = ipData.city || ipData.region || 'AI Geo-Sync';
+              const place = ipData.city || ipData.region || 'Local Area';
               await fetchOpenMeteo(ipData.latitude, ipData.longitude, place);
               if (announce) {
-                speakText(`Acquired live temperature ${tempVal} degrees and air moisture ${moistureVal} percent for ${place}.`, true);
+                speakText(`Temperature is ${tempVal} degrees and air moisture is ${moistureVal} percent.`);
               }
               return;
             }
@@ -965,17 +881,15 @@
         } catch (_) {}
 
         try {
-          // Default regional coordinates fallback
-          await fetchOpenMeteo(11.8745, 75.3704, 'AI Regional Sync');
+          await fetchOpenMeteo(11.8745, 75.3704, 'Regional Sync');
           if (announce) {
-            speakText(`Acquired live temperature ${tempVal} degrees and air moisture ${moistureVal} percent.`, true);
+            speakText(`Temperature is ${tempVal} degrees and air moisture is ${moistureVal} percent.`);
           }
         } catch (_) {
-          // Offline time-of-day intelligent estimate so AI always has values
           const hr = new Date().getHours();
           const estTemp = (hr >= 11 && hr <= 16) ? 31.5 : 27.0;
           const estMoist = (hr >= 11 && hr <= 16) ? 66 : 76;
-          updateClimateCards(estTemp, estMoist, 'AI Offline Estimate');
+          updateClimateCards(estTemp, estMoist, 'Estimate');
         }
       };
 
@@ -983,9 +897,9 @@
         navigator.geolocation.getCurrentPosition(
           async (pos) => {
             try {
-              await fetchOpenMeteo(pos.coords.latitude, pos.coords.longitude, 'GPS Live');
+              await fetchOpenMeteo(pos.coords.latitude, pos.coords.longitude, 'Local GPS');
               if (announce) {
-                speakText(`Acquired live temperature ${tempVal} degrees and air moisture ${moistureVal} percent at your location.`, true);
+                speakText(`Temperature is ${tempVal} degrees and air moisture is ${moistureVal} percent.`);
               }
             } catch (_) {
               await tryFallback();
@@ -1001,7 +915,6 @@
       }
     };
 
-    // Auto-acquire climate on load and refresh every 10 minutes
     acquireClimateByAI(false);
     setInterval(() => acquireClimateByAI(false), 600000);
 
@@ -1019,13 +932,12 @@
       } else {
         badge.textContent = 'Not Connected';
         badge.classList.remove('connected');
-        btBtn.textContent = '🔵 Connect via Bluetooth';
-        usbBtn.textContent = '🔌 Connect via USB OTG';
+        btBtn.textContent = 'Connect via Bluetooth';
+        usbBtn.textContent = 'Connect via USB OTG';
       }
       if (message) statusText.textContent = message;
     }
 
-    // Arduino provides Pulse (BPM) and Air Quality (AQI); Temperature & Moisture come from AI
     function applyArduinoTelemetry(data) {
       if (typeof data.bpm === 'number' && !Number.isNaN(data.bpm)) {
         bpmVal = Math.round(data.bpm);
@@ -1033,13 +945,13 @@
         const pill = document.getElementById('bpmPill');
         if (bpmVal === 0) {
           pill.textContent = 'Place finger on pulse sensor';
-          pill.className = 'pill';
+          pill.className = 'status-tag';
         } else if (bpmVal >= 60 && bpmVal <= 100) {
           pill.textContent = 'Normal Resting Pulse';
-          pill.className = 'pill ok';
+          pill.className = 'status-tag ok';
         } else {
           pill.textContent = bpmVal > 100 ? 'Elevated Pulse' : 'Low Pulse';
-          pill.className = 'pill bad';
+          pill.className = 'status-tag bad';
         }
       }
 
@@ -1049,13 +961,13 @@
         const pill = document.getElementById('aqiPill');
         if (aqiVal <= 100) {
           pill.textContent = 'Good Air Quality';
-          pill.className = 'pill ok';
+          pill.className = 'status-tag ok';
         } else if (aqiVal <= 200) {
           pill.textContent = 'Moderate Air — Mask Advised';
-          pill.className = 'pill';
+          pill.className = 'status-tag';
         } else {
           pill.textContent = 'High Gas/Smoke — Wear Mask';
-          pill.className = 'pill bad';
+          pill.className = 'status-tag bad';
         }
       }
 
@@ -1096,7 +1008,7 @@
       }
 
       if (!('bluetooth' in navigator)) {
-        setConnectionState(false, 'Web Bluetooth requires Chrome with Bluetooth & Location enabled.');
+        setConnectionState(false, 'Web Bluetooth requires Chrome with Bluetooth and Location enabled.');
         return;
       }
 
@@ -1190,42 +1102,42 @@
 
       if (q.includes('outside') || q.includes('go out') || q.includes('walk') || q.includes('precaution')) {
         if (highRiskOutdoors) {
-          notes.push('Going outside right now is risky—stay indoors if possible, keep windows closed, and wear a well-fitted mask if you must step out.');
+          notes.push('Going outside right now is risky. Stay indoors if possible, keep windows closed, and wear a fitted mask if you must step out.');
         } else if (cautionOutdoors) {
-          notes.push('You can go outside with caution: keep outdoor time short, pick a shaded or ventilated path, and wear a mask if air quality is hazy or dusty.');
+          notes.push('You can go outside with caution. Keep outdoor time short, stay in the shade or well-ventilated areas, and wear a mask if air quality is hazy or dusty.');
         } else {
-          notes.push('Conditions look favorable to go outside—enjoy fresh air and stay hydrated.');
+          notes.push('Conditions look suitable for going outside. Stay hydrated and take normal care.');
         }
       }
 
       if (tempVal !== null || moistureVal !== null) {
-        const tempDesc = tempVal !== null ? `${tempVal}°C` : 'unknown temp';
-        const moistDesc = moistureVal !== null ? `${moistureVal}% air moisture` : 'unknown moisture';
+        const tempDesc = tempVal !== null ? `${tempVal}°C` : 'unknown temperature';
+        const moistDesc = moistureVal !== null ? `${moistureVal}% air moisture` : 'unknown air moisture';
 
         if (tempVal !== null && tempVal >= 32 && moistureVal !== null && moistureVal >= 65) {
-          notes.push(`Based on AI climate tracking (${tempDesc} and ${moistDesc}), the air feels warm and humid. Eat light, water-rich foods like cucumber, watermelon, or fresh fruit, drink plenty of water or electrolyte fluids, and avoid heavy oily or spicy meals.`);
+          notes.push(`Temperature (${tempDesc}) and air moisture (${moistDesc}) are high and muggy. Choose light, water-rich foods like cucumber, watermelon, or fresh fruit, drink plenty of water or electrolyte fluids, and avoid heavy oily or spicy food.`);
         } else if (tempVal !== null && tempVal >= 32) {
-          notes.push(`AI climate data shows warm weather (${tempDesc}). Drink water regularly, eat cooling fruits and light meals, and avoid heavy exertion in direct sun.`);
+          notes.push(`Temperature is warm (${tempDesc}). Drink water regularly, eat cooling fruits and light meals, and avoid heavy exertion in direct sun.`);
         } else if (moistureVal !== null && moistureVal > 65) {
-          notes.push(`AI climate tracking shows high air moisture (${moistDesc}), which can encourage dampness and mold. Eat freshly cooked, warm, easy-to-digest foods, keep food covered, and ventilate your room.`);
+          notes.push(`Moisture content in the air is high (${moistDesc}), which can increase dampness and mold risk. Eat freshly cooked, warm, light meals, keep food covered, and ventilate the room.`);
         } else if (moistureVal !== null && moistureVal < 30) {
-          notes.push(`AI climate tracking shows dry air (${moistDesc}). Sip water or warm herbal tea and eat hydrating fruits to soothe dry throat and skin.`);
+          notes.push(`Air is dry (${moistDesc}). Drink water or warm herbal tea and eat hydrating fruits to help prevent throat and skin dryness.`);
         } else if (q.includes('eat') || q.includes('food') || q.includes('drink') || q.includes('moisture') || q.includes('temp')) {
-          notes.push(`Around you (${climateSourceLabel}): ${tempDesc} and ${moistDesc}. Balanced home-cooked meals, fresh fruits, and steady water intake are ideal.`);
+          notes.push(`Surrounding readings (${climateSourceLabel}) show ${tempDesc} and ${moistDesc}. Balanced home-cooked meals, fresh fruits, and steady hydration are recommended.`);
         }
       }
 
       if (aqiVal !== null && aqiVal > 100) {
-        notes.push(`Arduino air quality is ${aqiVal} AQI—consider wearing a mask in smoky or dusty areas.`);
+        notes.push(`Air quality is ${aqiVal} AQI; wear a mask in smoky or dusty areas.`);
       }
       if (bpmVal !== null && bpmVal > 100) {
-        notes.push(`Your pulse is elevated at ${bpmVal} BPM—sit calmly, rest, and drink water.`);
+        notes.push(`Pulse is elevated at ${bpmVal} BPM; sit quietly, rest, and drink water.`);
       } else if (bpmVal !== null && bpmVal > 0 && bpmVal < 60) {
-        notes.push(`Your pulse is ${bpmVal} BPM—rest and check how you feel.`);
+        notes.push(`Pulse is ${bpmVal} BPM; rest and check how you feel.`);
       }
 
       if (notes.length === 0) {
-        notes.push(`AI climate shows ${tempVal ?? '--'}°C and ${moistureVal ?? '--'}% air moisture (${climateSourceLabel}), with Arduino BPM ${bpmVal ?? '--'} and AQI ${aqiVal ?? '--'}. Stay hydrated and keep your space well ventilated.`);
+        notes.push(`Readings show ${tempVal ?? '--'}°C and ${moistureVal ?? '--'}% air moisture (${climateSourceLabel}), with BPM ${bpmVal ?? '--'} and AQI ${aqiVal ?? '--'}. Stay hydrated and keep rooms ventilated.`);
       }
 
       return notes.join(' ');
@@ -1234,7 +1146,7 @@
     function addBubble(msg, who) {
       const log = document.getElementById('chatLog');
       const div = document.createElement('div');
-      div.className = 'bubble ' + who;
+      div.className = 'msg ' + who;
       div.textContent = msg;
       log.appendChild(div);
       log.scrollTop = log.scrollHeight;
@@ -1245,7 +1157,7 @@
       const val = input.value.trim();
       if (!val) return;
       input.value = '';
-      addBubble(val, 'me');
+      addBubble(val, 'user');
       setTimeout(() => {
         const reply = buildAIReply(val);
         addBubble(reply, 'ai');
@@ -1263,7 +1175,6 @@
       sendQuick('Should I go outside, what should I eat, and what precautions fit the current temperature, moisture, and air quality?');
     };
 
-    // Live Voice Input (Speech Recognition)
     window.startVoiceInput = function() {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       const statusEl = document.getElementById('voiceStatus');
@@ -1280,7 +1191,7 @@
       rec.maxAlternatives = 1;
 
       micBtn.classList.add('listening');
-      statusEl.textContent = 'Listening... speak now.';
+      statusEl.textContent = 'Listening...';
 
       rec.onresult = (event) => {
         const spoken = event.results[0][0].transcript;
