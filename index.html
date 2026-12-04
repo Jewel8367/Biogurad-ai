@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -67,16 +68,16 @@
       pointer-events: none;
     }
     .shield-logo {
-      width: 96px;
-      height: 96px;
+      width: 92px;
+      height: 92px;
       border-radius: 28px;
       background: linear-gradient(135deg, #10b981, #06b6d4, #6366f1);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 44px;
+      font-size: 42px;
       box-shadow: 0 0 40px rgba(16, 185, 129, 0.55);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       animation: pulseGlow 2.2s infinite;
     }
     @keyframes pulseGlow {
@@ -101,30 +102,30 @@
       background: rgba(56, 189, 248, 0.16);
       border: 1px solid rgba(56, 189, 248, 0.4);
       color: #7dd3fc;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .splash-sub {
       color: #cbd5e1;
       font-size: 14px;
       max-width: 320px;
       line-height: 1.5;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .splash-voice-row {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
       justify-content: center;
-      margin-bottom: 22px;
+      margin-bottom: 12px;
     }
     .voice-pill-btn {
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 999px;
-      padding: 8px 14px;
+      padding: 9px 15px;
       font-size: 12px;
       font-weight: 700;
-      color: #e2e8f0;
-      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.1);
       cursor: pointer;
     }
     .enter-btn {
@@ -138,6 +139,109 @@
       box-shadow: 0 10px 28px rgba(6, 182, 212, 0.45);
       cursor: pointer;
     }
+
+    /* Voice Picker Modal */
+    #voiceModal {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(4, 8, 18, 0.85);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    #voiceModal.open { display: flex; }
+    .voice-sheet {
+      width: 100%;
+      max-width: 600px;
+      max-height: 82vh;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .sheet-head h3 {
+      margin: 0;
+      font-size: 17px;
+      background: linear-gradient(90deg, #34d399, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .close-sheet {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .gender-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .g-tab {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+    }
+    .g-tab.active-all { background: linear-gradient(90deg, #10b981, #06b6d4); color: #fff; border: none; }
+    .g-tab.active-female { background: linear-gradient(90deg, #ec4899, #8b5cf6); color: #fff; border: none; }
+    .g-tab.active-male { background: linear-gradient(90deg, #2563eb, #06b6d4); color: #fff; border: none; }
+
+    .voice-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+    .voice-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      text-align: left;
+    }
+    .voice-item.selected {
+      border-color: #34d399;
+      background: rgba(16, 185, 129, 0.16);
+    }
+    .v-title { font-size: 14px; font-weight: 800; color: #f8fafc; }
+    .v-meta { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+    .v-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .v-tag.female { background: rgba(236, 72, 153, 0.22); color: #f9a8d4; }
+    .v-tag.male { background: rgba(59, 130, 246, 0.22); color: #93c5fd; }
 
     header {
       position: sticky;
@@ -244,6 +348,22 @@
     .card-aqi { border-left: 4px solid var(--amber); }
     .card-moisture { border-left: 4px solid var(--cyan); }
     .card-temp { border-left: 4px solid var(--pink); }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .ai-source-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
 
     .btn {
       width: 100%;
@@ -401,26 +521,42 @@
   <div class="orb orb-2"></div>
   <div class="orb orb-3"></div>
 
-  <!-- COLORFUL WELCOME SPLASH WITH SOUND & VOICE SWITCHER -->
+  <!-- COLORFUL WELCOME SPLASH -->
   <div id="welcomeSplash">
     <div class="shield-logo">🛡️</div>
     <h1 class="splash-title">BioGuard AI</h1>
     <div class="powered-tag">⚡ Powered by MedShield</div>
     <p class="splash-sub">
-      Real-Time Pulse, Air Quality, Air Moisture &amp; Temperature Shield with Live Voice Guidance
+      Arduino Pulse &amp; Air Quality + AI-Acquired Live Temperature &amp; Air Moisture Protection
     </p>
     <div class="splash-voice-row">
-      <button class="voice-pill-btn" onclick="cycleVoice(true)">🎭 Change Voice</button>
+      <button class="voice-pill-btn" onclick="openVoiceModal()">🎭 Choose Male / Female Voice (32)</button>
       <button class="voice-pill-btn" onclick="playWelcomeSound()">🔊 Test Sound</button>
     </div>
-    <div id="splashVoiceName" class="info-text" style="margin-bottom:18px">Voice: Default</div>
+    <div id="splashVoiceName" class="info-text" style="margin-bottom:18px">Selected: Aria — Warm Care (Female)</div>
     <button class="enter-btn" onclick="startExperience()">Tap to Enter BioGuard AI ✨</button>
+  </div>
+
+  <!-- MALE & FEMALE VOICE PICKER MODAL -->
+  <div id="voiceModal" onclick="if(event.target===this)closeVoiceModal()">
+    <div class="voice-sheet">
+      <div class="sheet-head">
+        <h3>🎭 Select AI Voice (Male &amp; Female)</h3>
+        <button class="close-sheet" onclick="closeVoiceModal()">Done ✓</button>
+      </div>
+      <div class="gender-tabs">
+        <button id="tabAll" class="g-tab active-all" onclick="filterVoices('all')">All (32)</button>
+        <button id="tabFemale" class="g-tab" onclick="filterVoices('female')">👩 Female (16)</button>
+        <button id="tabMale" class="g-tab" onclick="filterVoices('male')">👨 Male (16)</button>
+      </div>
+      <div id="voiceListContainer" class="voice-list"></div>
+    </div>
   </div>
 
   <header>
     <h1>🛡️ BioGuard AI</h1>
     <div class="header-actions">
-      <button class="sound-btn" onclick="cycleVoice(true)" title="Switch AI voice">🎭 Voice</button>
+      <button class="sound-btn" onclick="openVoiceModal()" title="Choose Male or Female Voice">🎭 Voices</button>
       <button class="sound-btn" onclick="playWelcomeSound()" title="Replay welcome sound">🔊</button>
       <span id="connBadge" class="status-badge">Not Connected</span>
     </div>
@@ -434,7 +570,7 @@
         <h2>Welcome to BioGuard AI</h2>
         <div class="hero-powered">Powered by MedShield</div>
         <p>
-          Track heart rate, air quality, moisture content in the air, and surrounding temperature via <b>Bluetooth</b> or <b>USB OTG</b> with smart food, outdoor, and voice advice.
+          Reads Pulse &amp; Gas AQI from Arduino (<b>Bluetooth</b> / <b>USB OTG</b>) while <b>AI automatically acquires</b> live surrounding temperature and air moisture—no extra climate sensor required!
         </p>
         <button class="btn btn-green" onclick="openPage('monitor')">🚀 Open Live Sensor Monitor</button>
         <button class="btn btn-blue" onclick="openPage('monitor')">🔵 Connect Bluetooth / USB</button>
@@ -445,22 +581,22 @@
         <div class="mini-tile">
           <div class="icon">❤️</div>
           <div class="t-title">Pulse</div>
-          <div class="t-sub">BPM</div>
+          <div class="t-sub">Arduino A0</div>
         </div>
         <div class="mini-tile">
           <div class="icon">🌫️</div>
           <div class="t-title">Air AQI</div>
-          <div class="t-sub">MQ-2</div>
+          <div class="t-sub">Arduino A1</div>
         </div>
         <div class="mini-tile">
           <div class="icon">💧</div>
           <div class="t-title">Moisture</div>
-          <div class="t-sub">Air %</div>
+          <div class="t-sub">AI Auto %</div>
         </div>
         <div class="mini-tile">
           <div class="icon">🌡️</div>
           <div class="t-title">Temp</div>
-          <div class="t-sub">°C</div>
+          <div class="t-sub">AI Auto °C</div>
         </div>
       </div>
     </section>
@@ -471,32 +607,44 @@
         <button id="btConnectBtn" class="btn btn-blue" onclick="toggleBluetooth()">🔵 Connect via Bluetooth</button>
         <button id="usbConnectBtn" class="btn btn-green" onclick="toggleUSB()">🔌 Connect via USB OTG</button>
         <div id="connStatusText" class="info-text">
-          Choose Bluetooth (BLE UART) or USB OTG (Web Serial / WebUSB).
+          Arduino connects for Pulse (A0) &amp; MQ-2 AQI (A1). Temperature &amp; Moisture are fetched automatically by AI.
         </div>
       </div>
 
       <div class="card card-pulse">
-        <div class="label">❤️ Pulse Rate Sensor (A0)</div>
+        <div class="card-top-row">
+          <div class="label">❤️ Pulse Rate Sensor (A0)</div>
+          <span class="ai-source-tag">Arduino Hardware</span>
+        </div>
         <div class="value"><span id="bpmDisplay">--</span> <span style="font-size:18px;color:#fda4af">BPM</span></div>
-        <div id="bpmPill" class="pill">Waiting for data</div>
+        <div id="bpmPill" class="pill">Waiting for Arduino</div>
       </div>
 
       <div class="card card-aqi">
-        <div class="label">🌫️ Air Quality &amp; Gas (A1)</div>
+        <div class="card-top-row">
+          <div class="label">🌫️ Air Quality &amp; Gas (A1)</div>
+          <span class="ai-source-tag">Arduino Hardware</span>
+        </div>
         <div class="value"><span id="aqiDisplay">--</span> <span style="font-size:18px;color:#fcd34d">AQI</span></div>
-        <div id="aqiPill" class="pill">Waiting for data</div>
+        <div id="aqiPill" class="pill">Waiting for Arduino</div>
       </div>
 
       <div class="card card-moisture">
-        <div class="label">💧 Moisture Content in Air</div>
+        <div class="card-top-row">
+          <div class="label">💧 Moisture Content in Air</div>
+          <button class="sound-btn" onclick="acquireClimateByAI(true)">🤖 AI Auto-Sync</button>
+        </div>
         <div class="value"><span id="moistureDisplay">--</span> <span style="font-size:18px;color:#67e8f9">%</span></div>
-        <div id="moisturePill" class="pill">Waiting for moisture data</div>
+        <div id="moisturePill" class="pill">Acquiring via AI...</div>
       </div>
 
       <div class="card card-temp">
-        <div class="label">🌡️ Surrounding Temperature</div>
+        <div class="card-top-row">
+          <div class="label">🌡️ Surrounding Temperature</div>
+          <span id="climateLocationTag" class="ai-source-tag">AI Live Climate</span>
+        </div>
         <div class="value"><span id="tempDisplay">--</span> <span style="font-size:18px;color:#f9a8d4">°C</span></div>
-        <div id="tempPill" class="pill">Waiting for temperature data</div>
+        <div id="tempPill" class="pill">Acquiring via AI...</div>
       </div>
 
       <button class="btn btn-purple" onclick="askAboutAllReadings()">✨ Get Precautions (Food &amp; Going Outside) →</button>
@@ -510,14 +658,14 @@
             BPM: -- | AQI: -- | Moisture: --% | Temp: --°C
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button class="sound-btn" onclick="cycleVoice(true)">🎭 Change Voice</button>
+            <button class="sound-btn" onclick="openVoiceModal()">🎭 Voice List (32)</button>
             <button id="autoVoiceBtn" class="voice-toggle" onclick="toggleAutoSpeak()">🔊 Voice Replies: ON</button>
           </div>
         </div>
 
         <div id="chatLog" class="chat-log">
           <div class="bubble ai">
-            Welcome to BioGuard AI, powered by MedShield! Tap <b>🎤</b> to talk live or <b>🎭 Change Voice</b> to switch the sound style.
+            Welcome to BioGuard AI, powered by MedShield! I automatically acquire local temperature and air moisture myself—ask me whether to go outside, what to eat, or tap <b>🎤</b> to talk live.
           </div>
         </div>
 
@@ -555,16 +703,49 @@
     let aqiVal = null;
     let moistureVal = null;
     let tempVal = null;
+    let climateSourceLabel = 'Local Area';
     let autoSpeak = true;
 
-    let voices = [];
-    let currentVoiceIndex = 0;
-    const tonePresets = [
-      { label: 'Clear Guide', pitch: 1.0, rate: 1.0 },
-      { label: 'Energetic Shield', pitch: 1.22, rate: 1.08 },
-      { label: 'Calm Deep', pitch: 0.84, rate: 0.94 }
+    // 32 Distinct Male & Female Voice Profiles (16 Female + 16 Male)
+    const VOICE_CATALOG = [
+      { id: 'f1',  name: 'Aria — Warm Care',          gender: 'female', lang: 'en-US', pitch: 1.24, rate: 1.00, hints: ['female', 'samantha', 'aria', 'zira', 'jenny'] },
+      { id: 'f2',  name: 'Meera — Indian Guide',      gender: 'female', lang: 'en-IN', pitch: 1.22, rate: 0.98, hints: ['india', 'heera', 'veena', 'female'] },
+      { id: 'f3',  name: 'Clara — British Medic',     gender: 'female', lang: 'en-GB', pitch: 1.18, rate: 0.96, hints: ['uk english female', 'serena', 'hazel', 'libby'] },
+      { id: 'f4',  name: 'Nova — Energetic Spark',    gender: 'female', lang: 'en-US', pitch: 1.42, rate: 1.12, hints: ['female', 'ava', 'sara'] },
+      { id: 'f5',  name: 'Sienna — Aussie Breeze',    gender: 'female', lang: 'en-AU', pitch: 1.20, rate: 1.02, hints: ['australia', 'karen', 'natasha', 'female'] },
+      { id: 'f6',  name: 'Maya — Soft Wellness',      gender: 'female', lang: 'en-IN', pitch: 1.30, rate: 0.92, hints: ['india', 'female'] },
+      { id: 'f7',  name: 'Elena — Clear Clinical',    gender: 'female', lang: 'en-GB', pitch: 1.12, rate: 1.04, hints: ['uk english female', 'female'] },
+      { id: 'f8',  name: 'Chloe — Friendly Nurse',    gender: 'female', lang: 'en-CA', pitch: 1.28, rate: 1.00, hints: ['canada', 'female'] },
+      { id: 'f9',  name: 'Zara — Crisp Alert',        gender: 'female', lang: 'en-US', pitch: 1.35, rate: 1.10, hints: ['female'] },
+      { id: 'f10', name: 'Nadia — Calm Soother',      gender: 'female', lang: 'en-IE', pitch: 1.16, rate: 0.90, hints: ['ireland', 'moira', 'female'] },
+      { id: 'f11', name: 'Diya — Bright Assistant',   gender: 'female', lang: 'en-IN', pitch: 1.38, rate: 1.06, hints: ['india', 'female'] },
+      { id: 'f12', name: 'Grace — Gentle Advisor',    gender: 'female', lang: 'en-NZ', pitch: 1.20, rate: 0.95, hints: ['zealand', 'female'] },
+      { id: 'f13', name: 'Luna — Evening Calm',       gender: 'female', lang: 'en-US', pitch: 1.10, rate: 0.88, hints: ['female'] },
+      { id: 'f14', name: 'Freya — Nordic Precision',  gender: 'female', lang: 'en-GB', pitch: 1.26, rate: 1.03, hints: ['uk english female', 'female'] },
+      { id: 'f15', name: 'Kavya — South Shield',      gender: 'female', lang: 'en-IN', pitch: 1.15, rate: 0.97, hints: ['india', 'female'] },
+      { id: 'f16', name: 'Ruby — Rapid Responder',    gender: 'female', lang: 'en-AU', pitch: 1.36, rate: 1.14, hints: ['australia', 'female'] },
+
+      { id: 'm1',  name: 'Liam — MedShield Lead',     gender: 'male',   lang: 'en-US', pitch: 0.82, rate: 0.98, hints: ['male', 'david', 'mark', 'guy', 'alex'] },
+      { id: 'm2',  name: 'Arjun — Indian Sentinel',   gender: 'male',   lang: 'en-IN', pitch: 0.84, rate: 0.98, hints: ['india', 'ravi', 'prabhat', 'male'] },
+      { id: 'm3',  name: 'Arthur — British Doctor',   gender: 'male',   lang: 'en-GB', pitch: 0.80, rate: 0.95, hints: ['uk english male', 'daniel', 'george', 'ryan'] },
+      { id: 'm4',  name: 'Titan — Deep Guardian',     gender: 'male',   lang: 'en-US', pitch: 0.66, rate: 0.88, hints: ['male', 'david'] },
+      { id: 'm5',  name: 'Noah — Aussie Ranger',      gender: 'male',   lang: 'en-AU', pitch: 0.85, rate: 1.02, hints: ['australia', 'lee', 'william', 'male'] },
+      { id: 'm6',  name: 'Rohan — Calm Specialist',   gender: 'male',   lang: 'en-IN', pitch: 0.78, rate: 0.92, hints: ['india', 'male'] },
+      { id: 'm7',  name: 'Oliver — Oxford Analyst',   gender: 'male',   lang: 'en-GB', pitch: 0.88, rate: 1.04, hints: ['uk english male', 'male'] },
+      { id: 'm8',  name: 'Ethan — Field Medic',       gender: 'male',   lang: 'en-CA', pitch: 0.84, rate: 1.00, hints: ['canada', 'liam', 'male'] },
+      { id: 'm9',  name: 'Atlas — Heavy Bass AI',     gender: 'male',   lang: 'en-US', pitch: 0.60, rate: 0.85, hints: ['male'] },
+      { id: 'm10', name: 'Connor — Irish Advisor',    gender: 'male',   lang: 'en-IE', pitch: 0.86, rate: 0.96, hints: ['ireland', 'connor', 'male'] },
+      { id: 'm11', name: 'Vikram — Tactical Alert',   gender: 'male',   lang: 'en-IN', pitch: 0.90, rate: 1.08, hints: ['india', 'male'] },
+      { id: 'm12', name: 'Lucas — Steady Support',    gender: 'male',   lang: 'en-NZ', pitch: 0.80, rate: 0.94, hints: ['zealand', 'mitchell', 'male'] },
+      { id: 'm13', name: 'Orion — Night Watch',       gender: 'male',   lang: 'en-US', pitch: 0.72, rate: 0.90, hints: ['male'] },
+      { id: 'm14', name: 'Henry — Royal Guard',       gender: 'male',   lang: 'en-GB', pitch: 0.76, rate: 0.93, hints: ['uk english male', 'male'] },
+      { id: 'm15', name: 'Dev — Kerala Care',         gender: 'male',   lang: 'en-IN', pitch: 0.82, rate: 0.96, hints: ['india', 'male'] },
+      { id: 'm16', name: 'Max — Fast Responder',      gender: 'male',   lang: 'en-AU', pitch: 0.92, rate: 1.12, hints: ['australia', 'male'] }
     ];
-    let toneIndex = 0;
+
+    let selectedVoiceProfile = VOICE_CATALOG[0];
+    let currentFilter = 'all';
+    let systemVoices = [];
 
     let btDevice = null;
     let btChar = null;
@@ -572,35 +753,76 @@
     let usbReading = false;
     let incomingBuffer = '';
 
-    function loadVoices() {
-      if (!('speechSynthesis' in window)) return;
-      voices = window.speechSynthesis.getVoices() || [];
-      updateVoiceLabel();
+    function refreshSystemVoices() {
+      if ('speechSynthesis' in window) {
+        systemVoices = window.speechSynthesis.getVoices() || [];
+      }
     }
-
-    function updateVoiceLabel() {
-      const preset = tonePresets[toneIndex];
-      const v = voices[currentVoiceIndex];
-      const nameText = v ? `${v.name.split(' ')[0]} (${preset.label})` : preset.label;
-      const el = document.getElementById('splashVoiceName');
-      if (el) el.textContent = 'Voice: ' + nameText;
-    }
-
     if ('speechSynthesis' in window) {
-      loadVoices();
-      window.speechSynthesis.onvoiceschanged = loadVoices;
+      refreshSystemVoices();
+      window.speechSynthesis.onvoiceschanged = refreshSystemVoices;
     }
 
-    window.cycleVoice = function(speakSample = false) {
-      loadVoices();
-      if (voices.length > 0) {
-        currentVoiceIndex = (currentVoiceIndex + 1) % voices.length;
+    function findBestSystemVoice(profile) {
+      refreshSystemVoices();
+      if (!systemVoices.length) return null;
+      const langPrefix = profile.lang.toLowerCase();
+      for (const hint of profile.hints) {
+        const match = systemVoices.find(v =>
+          v.name.toLowerCase().includes(hint) &&
+          v.lang.toLowerCase().startsWith(langPrefix.slice(0, 2))
+        );
+        if (match) return match;
       }
-      toneIndex = (toneIndex + 1) % tonePresets.length;
-      updateVoiceLabel();
-      if (speakSample) {
-        speakText('Welcome to BioGuard AI, powered by MedShield', true);
+      const langMatch = systemVoices.find(v => v.lang.toLowerCase() === langPrefix);
+      if (langMatch) return langMatch;
+      return systemVoices.find(v => v.lang.toLowerCase().startsWith('en')) || systemVoices[0];
+    }
+
+    function renderVoiceList() {
+      const container = document.getElementById('voiceListContainer');
+      const items = VOICE_CATALOG.filter(v => currentFilter === 'all' || v.gender === currentFilter);
+      container.innerHTML = items.map(v => {
+        const isSel = v.id === selectedVoiceProfile.id;
+        return `
+          <button class="voice-item ${isSel ? 'selected' : ''}" onclick="selectVoiceById('${v.id}')">
+            <div>
+              <div class="v-title">${v.name}</div>
+              <div class="v-meta">Accent: ${v.lang} • Pitch: ${v.pitch.toFixed(2)} • Speed: ${v.rate.toFixed(2)}</div>
+            </div>
+            <span class="v-tag ${v.gender}">${v.gender === 'female' ? '👩 Female' : '👨 Male'}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.filterVoices = function(filter) {
+      currentFilter = filter;
+      document.getElementById('tabAll').className = 'g-tab' + (filter === 'all' ? ' active-all' : '');
+      document.getElementById('tabFemale').className = 'g-tab' + (filter === 'female' ? ' active-female' : '');
+      document.getElementById('tabMale').className = 'g-tab' + (filter === 'male' ? ' active-male' : '');
+      renderVoiceList();
+    };
+
+    window.openVoiceModal = function() {
+      renderVoiceList();
+      document.getElementById('voiceModal').classList.add('open');
+    };
+
+    window.closeVoiceModal = function() {
+      document.getElementById('voiceModal').classList.remove('open');
+    };
+
+    window.selectVoiceById = function(id) {
+      const found = VOICE_CATALOG.find(v => v.id === id);
+      if (!found) return;
+      selectedVoiceProfile = found;
+      const labelEl = document.getElementById('splashVoiceName');
+      if (labelEl) {
+        labelEl.textContent = `Selected: ${found.name} (${found.gender === 'female' ? 'Female' : 'Male'})`;
       }
+      renderVoiceList();
+      speakText(`Welcome to BioGuard AI, powered by MedShield. Voice set to ${found.name.split('—')[0].trim()}.`, true);
     };
 
     function speakText(text, force = false) {
@@ -608,12 +830,11 @@
       try {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
-        const preset = tonePresets[toneIndex];
-        if (voices.length > 0 && voices[currentVoiceIndex]) {
-          utter.voice = voices[currentVoiceIndex];
-        }
-        utter.pitch = preset.pitch;
-        utter.rate = preset.rate;
+        const sysVoice = findBestSystemVoice(selectedVoiceProfile);
+        if (sysVoice) utter.voice = sysVoice;
+        utter.lang = selectedVoiceProfile.lang;
+        utter.pitch = selectedVoiceProfile.pitch;
+        utter.rate = selectedVoiceProfile.rate;
         window.speechSynthesis.speak(utter);
       } catch (_) {}
     }
@@ -623,16 +844,13 @@
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         const ctx = new AudioCtx();
-        const chordSets = [
-          [523.25, 659.25, 783.99, 1046.5],
-          [587.33, 739.99, 880.0, 1174.66],
-          [440.0, 554.37, 659.25, 880.0]
-        ];
-        const notes = chordSets[toneIndex % chordSets.length];
+        const notes = selectedVoiceProfile.gender === 'male'
+          ? [392.00, 493.88, 587.33, 783.99]
+          : [523.25, 659.25, 783.99, 1046.5];
         notes.forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.type = selectedVoiceProfile.gender === 'male' ? 'triangle' : 'sine';
           osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.11);
           gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.11);
           gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + idx * 0.11 + 0.03);
@@ -650,6 +868,7 @@
     window.startExperience = function() {
       playWelcomeSound();
       document.getElementById('welcomeSplash').classList.add('hidden');
+      acquireClimateByAI(false);
     };
 
     window.toggleAutoSpeak = function() {
@@ -668,6 +887,123 @@
       document.getElementById('page-' + page).classList.add('active');
       document.getElementById('nav-' + page).classList.add('active');
     };
+
+    function updateSummaryBanner() {
+      document.getElementById('sensorSummary').textContent =
+        `BPM: ${bpmVal ?? '--'} | AQI: ${aqiVal ?? '--'} | Moisture: ${moistureVal !== null ? moistureVal + '%' : '--%'} | Temp: ${tempVal !== null ? tempVal + '°C' : '--°C'}`;
+    }
+
+    function updateClimateCards(temp, moisture, sourceLabel) {
+      if (typeof moisture === 'number' && !Number.isNaN(moisture)) {
+        moistureVal = Math.min(100, Math.max(0, Math.round(moisture)));
+        document.getElementById('moistureDisplay').textContent = moistureVal;
+        const pill = document.getElementById('moisturePill');
+        if (moistureVal < 30) {
+          pill.textContent = `Dry Air (${sourceLabel})`;
+          pill.className = 'pill';
+        } else if (moistureVal <= 65) {
+          pill.textContent = `Comfortable Moisture (${sourceLabel})`;
+          pill.className = 'pill ok';
+        } else {
+          pill.textContent = `High Air Moisture / Humid (${sourceLabel})`;
+          pill.className = 'pill bad';
+        }
+      }
+
+      if (typeof temp === 'number' && !Number.isNaN(temp)) {
+        tempVal = Math.round(temp * 10) / 10;
+        document.getElementById('tempDisplay').textContent = tempVal;
+        const pill = document.getElementById('tempPill');
+        if (tempVal > 33) {
+          pill.textContent = `Hot Weather (${sourceLabel})`;
+          pill.className = 'pill bad';
+        } else if (tempVal < 18) {
+          pill.textContent = `Cool Weather (${sourceLabel})`;
+          pill.className = 'pill';
+        } else {
+          pill.textContent = `Comfortable Temp (${sourceLabel})`;
+          pill.className = 'pill ok';
+        }
+      }
+
+      const locTag = document.getElementById('climateLocationTag');
+      if (locTag) locTag.textContent = `AI Auto: ${sourceLabel}`;
+      updateSummaryBanner();
+    }
+
+    // AI Self-Acquisition of Surrounding Temperature & Air Moisture (No External Hardware Needed)
+    async function fetchOpenMeteo(lat, lon, label) {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Climate service unavailable');
+      const json = await res.json();
+      if (json && json.current) {
+        climateSourceLabel = label;
+        updateClimateCards(json.current.temperature_2m, json.current.relative_humidity_2m, label);
+      }
+    }
+
+    window.acquireClimateByAI = async function(announce = false) {
+      document.getElementById('moisturePill').textContent = 'AI acquiring air moisture...';
+      document.getElementById('tempPill').textContent = 'AI acquiring temperature...';
+
+      const tryFallback = async () => {
+        try {
+          // IP-based fallback or regional baseline if GPS permission is denied/offline
+          const ipRes = await fetch('https://ipapi.co/json/');
+          if (ipRes.ok) {
+            const ipData = await ipRes.json();
+            if (ipData.latitude && ipData.longitude) {
+              const place = ipData.city || ipData.region || 'AI Geo-Sync';
+              await fetchOpenMeteo(ipData.latitude, ipData.longitude, place);
+              if (announce) {
+                speakText(`Acquired live temperature ${tempVal} degrees and air moisture ${moistureVal} percent for ${place}.`, true);
+              }
+              return;
+            }
+          }
+        } catch (_) {}
+
+        try {
+          // Default regional coordinates fallback
+          await fetchOpenMeteo(11.8745, 75.3704, 'AI Regional Sync');
+          if (announce) {
+            speakText(`Acquired live temperature ${tempVal} degrees and air moisture ${moistureVal} percent.`, true);
+          }
+        } catch (_) {
+          // Offline time-of-day intelligent estimate so AI always has values
+          const hr = new Date().getHours();
+          const estTemp = (hr >= 11 && hr <= 16) ? 31.5 : 27.0;
+          const estMoist = (hr >= 11 && hr <= 16) ? 66 : 76;
+          updateClimateCards(estTemp, estMoist, 'AI Offline Estimate');
+        }
+      };
+
+      if ('geolocation' in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          async (pos) => {
+            try {
+              await fetchOpenMeteo(pos.coords.latitude, pos.coords.longitude, 'GPS Live');
+              if (announce) {
+                speakText(`Acquired live temperature ${tempVal} degrees and air moisture ${moistureVal} percent at your location.`, true);
+              }
+            } catch (_) {
+              await tryFallback();
+            }
+          },
+          async () => {
+            await tryFallback();
+          },
+          { timeout: 6000, maximumAge: 300000 }
+        );
+      } else {
+        await tryFallback();
+      }
+    };
+
+    // Auto-acquire climate on load and refresh every 10 minutes
+    acquireClimateByAI(false);
+    setInterval(() => acquireClimateByAI(false), 600000);
 
     function setConnectionState(connected, message) {
       const badge = document.getElementById('connBadge');
@@ -689,7 +1025,8 @@
       if (message) statusText.textContent = message;
     }
 
-    function applyTelemetry(data) {
+    // Arduino provides Pulse (BPM) and Air Quality (AQI); Temperature & Moisture come from AI
+    function applyArduinoTelemetry(data) {
       if (typeof data.bpm === 'number' && !Number.isNaN(data.bpm)) {
         bpmVal = Math.round(data.bpm);
         document.getElementById('bpmDisplay').textContent = bpmVal;
@@ -722,42 +1059,7 @@
         }
       }
 
-      const mRaw = (typeof data.moisture === 'number') ? data.moisture : data.humidity;
-      if (typeof mRaw === 'number' && !Number.isNaN(mRaw)) {
-        moistureVal = Math.min(100, Math.max(0, Math.round(mRaw)));
-        document.getElementById('moistureDisplay').textContent = moistureVal;
-        const pill = document.getElementById('moisturePill');
-        if (moistureVal < 30) {
-          pill.textContent = 'Dry Air (Low Moisture)';
-          pill.className = 'pill';
-        } else if (moistureVal <= 65) {
-          pill.textContent = 'Comfortable Air Moisture';
-          pill.className = 'pill ok';
-        } else {
-          pill.textContent = 'High Air Moisture (Damp / Humid)';
-          pill.className = 'pill bad';
-        }
-      }
-
-      const tRaw = (typeof data.temp === 'number') ? data.temp : data.temperature;
-      if (typeof tRaw === 'number' && !Number.isNaN(tRaw)) {
-        tempVal = Math.round(tRaw * 10) / 10;
-        document.getElementById('tempDisplay').textContent = tempVal;
-        const pill = document.getElementById('tempPill');
-        if (tempVal > 33) {
-          pill.textContent = 'Hot Surrounding Temperature';
-          pill.className = 'pill bad';
-        } else if (tempVal < 18) {
-          pill.textContent = 'Cool Surrounding Temperature';
-          pill.className = 'pill';
-        } else {
-          pill.textContent = 'Comfortable Temperature';
-          pill.className = 'pill ok';
-        }
-      }
-
-      document.getElementById('sensorSummary').textContent =
-        `BPM: ${bpmVal ?? '--'} | AQI: ${aqiVal ?? '--'} | Moisture: ${moistureVal !== null ? moistureVal + '%' : '--%'} | Temp: ${tempVal !== null ? tempVal + '°C' : '--°C'}`;
+      updateSummaryBanner();
     }
 
     function consumeText(text) {
@@ -768,7 +1070,7 @@
         const clean = line.trim();
         if (!clean.startsWith('{')) continue;
         try {
-          applyTelemetry(JSON.parse(clean));
+          applyArduinoTelemetry(JSON.parse(clean));
         } catch (_) {}
       }
     }
@@ -883,11 +1185,6 @@
       const q = prompt.toLowerCase();
       const notes = [];
 
-      const hasAnySensor = (bpmVal !== null || aqiVal !== null || moistureVal !== null || tempVal !== null);
-      if (!hasAnySensor) {
-        return 'No sensor readings yet. Connect your Arduino via Bluetooth or USB OTG in Monitor so I can check temperature, air moisture, AQI, and pulse.';
-      }
-
       const highRiskOutdoors = (aqiVal !== null && aqiVal > 200) || (tempVal !== null && tempVal > 37);
       const cautionOutdoors = (aqiVal !== null && aqiVal > 100) || (tempVal !== null && tempVal > 32) || (moistureVal !== null && moistureVal > 75);
 
@@ -906,20 +1203,20 @@
         const moistDesc = moistureVal !== null ? `${moistureVal}% air moisture` : 'unknown moisture';
 
         if (tempVal !== null && tempVal >= 32 && moistureVal !== null && moistureVal >= 65) {
-          notes.push(`Surrounding temperature (${tempDesc}) and high air moisture (${moistDesc}) feel heavy and muggy. Eat light, water-rich foods like cucumber, watermelon, or fresh fruit, drink plenty of water or electrolyte fluids, and avoid heavy oily or spicy meals.`);
+          notes.push(`Based on AI climate tracking (${tempDesc} and ${moistDesc}), the air feels warm and humid. Eat light, water-rich foods like cucumber, watermelon, or fresh fruit, drink plenty of water or electrolyte fluids, and avoid heavy oily or spicy meals.`);
         } else if (tempVal !== null && tempVal >= 32) {
-          notes.push(`Temperature is warm (${tempDesc}). Drink water regularly, eat cooling fruits and light meals, and avoid heavy exertion in direct sun.`);
+          notes.push(`AI climate data shows warm weather (${tempDesc}). Drink water regularly, eat cooling fruits and light meals, and avoid heavy exertion in direct sun.`);
         } else if (moistureVal !== null && moistureVal > 65) {
-          notes.push(`Moisture content in the air is high (${moistDesc}), which can cause dampness and mold. Eat freshly cooked, warm, easy-to-digest foods, keep food covered, and ventilate the room.`);
+          notes.push(`AI climate tracking shows high air moisture (${moistDesc}), which can encourage dampness and mold. Eat freshly cooked, warm, easy-to-digest foods, keep food covered, and ventilate your room.`);
         } else if (moistureVal !== null && moistureVal < 30) {
-          notes.push(`Air is dry (${moistDesc}). Sip water or warm herbal tea and eat hydrating fruits to soothe dry throat and skin.`);
+          notes.push(`AI climate tracking shows dry air (${moistDesc}). Sip water or warm herbal tea and eat hydrating fruits to soothe dry throat and skin.`);
         } else if (q.includes('eat') || q.includes('food') || q.includes('drink') || q.includes('moisture') || q.includes('temp')) {
-          notes.push(`Around you: ${tempDesc} and ${moistDesc}. Balanced home-cooked meals, fresh fruits, and steady water intake are ideal.`);
+          notes.push(`Around you (${climateSourceLabel}): ${tempDesc} and ${moistDesc}. Balanced home-cooked meals, fresh fruits, and steady water intake are ideal.`);
         }
       }
 
       if (aqiVal !== null && aqiVal > 100) {
-        notes.push(`Air quality is ${aqiVal} AQI—consider wearing a mask in smoky or dusty areas.`);
+        notes.push(`Arduino air quality is ${aqiVal} AQI—consider wearing a mask in smoky or dusty areas.`);
       }
       if (bpmVal !== null && bpmVal > 100) {
         notes.push(`Your pulse is elevated at ${bpmVal} BPM—sit calmly, rest, and drink water.`);
@@ -928,7 +1225,7 @@
       }
 
       if (notes.length === 0) {
-        notes.push(`Current readings show BPM ${bpmVal ?? '--'}, AQI ${aqiVal ?? '--'}, moisture ${moistureVal ?? '--'}%, and temperature ${tempVal ?? '--'}°C. Stay hydrated and keep your space clean and ventilated.`);
+        notes.push(`AI climate shows ${tempVal ?? '--'}°C and ${moistureVal ?? '--'}% air moisture (${climateSourceLabel}), with Arduino BPM ${bpmVal ?? '--'} and AQI ${aqiVal ?? '--'}. Stay hydrated and keep your space well ventilated.`);
       }
 
       return notes.join(' ');
