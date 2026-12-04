@@ -2,977 +2,525 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BioGuard AI — Health, Hygiene &amp; Environmental Monitor</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioGuard AI — Health, Hygiene &amp; Air Monitor</title>
   <style>
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #F4F9F9;
-      color: #0F172A;
-      -webkit-tap-highlight-color: transparent;
+    :root {
+      --bg: #f4f7f9;
+      --card: #ffffff;
+      --primary: #0f6e56;
+      --primary-dark: #094d3c;
+      --bt: #1d4ed8;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok-bg: #d1fae5;
+      --ok-text: #065f46;
+      --warn-bg: #fef3c7;
+      --warn-text: #b45309;
+      --bad-bg: #fee2e2;
+      --bad-text: #b91c1c;
     }
-    h1, h2, h3, h4, .font-heading {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 76px; }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
-    .page-view {
-      display: none;
-      animation: fadeIn 0.2s ease-out;
+    header h1 { margin: 0; font-size: 18px; color: var(--primary); }
+    .status-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bad-bg);
+      color: var(--bad-text);
     }
-    .page-view.active-page {
-      display: block;
+    .status-badge.connected { background: var(--ok-bg); color: var(--ok-text); }
+    .container { max-width: 640px; margin: 0 auto; padding: 16px; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 10px;
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .btn-green { background: var(--primary); color: #fff; }
+    .btn-blue { background: var(--bt); color: #fff; }
+    .btn-dark { background: var(--text); color: #fff; }
+    .label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .value { font-size: 34px; font-weight: 800; margin: 6px 0; }
+    .pill {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+    .pill.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .pill.bad { background: var(--bad-bg); color: var(--bad-text); }
+    .info-text { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .chat-log {
+      height: 300px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bubble {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.45;
+      max-width: 88%;
+    }
+    .bubble.ai { background: #fff; border: 1px solid var(--border); align-self: flex-start; }
+    .bubble.me { background: var(--primary); color: #fff; align-self: flex-end; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip {
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .input-row { display: flex; gap: 8px; }
+    .input-row input {
+      flex: 1;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+    }
+    .input-row button {
+      padding: 0 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+    }
+    .bottom-nav button {
+      background: none;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 6px 12px;
+    }
+    .bottom-nav button.active { color: var(--primary); }
   </style>
 </head>
-<body class="min-h-screen flex flex-col pb-20 md:pb-8">
-
-  <!-- STICKY TOP NAVIGATION -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-teal-100 shadow-xs">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-      <!-- Brand -->
-      <a href="#home" onclick="navigateTo('home', event)" class="flex items-center gap-2.5 group">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-600 to-cyan-600 text-white flex items-center justify-center shadow-sm">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-          </svg>
-        </div>
-        <div>
-          <span class="font-heading font-extrabold text-base sm:text-lg tracking-tight text-slate-900">BioGuard <span class="text-teal-600">AI</span></span>
-          <span class="hidden sm:block text-[10px] font-semibold uppercase tracking-wider text-slate-400 -mt-1">Arduino + Health &amp; Hygiene</span>
-        </div>
-      </a>
-
-      <!-- Desktop Nav Links -->
-      <nav class="hidden md:flex items-center gap-1 bg-slate-100/80 p-1 rounded-xl border border-slate-200/70">
-        <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-teal-700 shadow-xs">Home</button>
-        <button type="button" data-nav="monitor" onclick="navigateTo('monitor')" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">Live Monitor</button>
-        <button type="button" data-nav="advisor" onclick="navigateTo('advisor')" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">AI Advisor</button>
-        <button type="button" data-nav="hardware" onclick="navigateTo('hardware')" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">Hardware &amp; Code</button>
-      </nav>
-
-      <!-- Live Hardware Status Pill -->
-      <button type="button" onclick="navigateTo('monitor')" class="flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-bold transition cursor-pointer bg-rose-50 border-rose-200 text-rose-700" id="headerStatusPill">
-        <span id="headerStatusDot" class="w-2 h-2 rounded-full bg-rose-500"></span>
-        <span id="headerStatusText">Arduino is not connected</span>
-      </button>
-    </div>
+<body>
+  <header>
+    <h1>BioGuard AI</h1>
+    <span id="connBadge" class="status-badge">Arduino Not Connected</span>
   </header>
 
-  <!-- MAIN CONTENT CONTAINER -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 pt-5 pb-6">
-
-    <!-- ========================================================= -->
-    <!-- PAGE 1: WELCOME / HOME                                    -->
-    <!-- ========================================================= -->
-    <section id="page-home" class="page-view active-page space-y-6">
-      <div class="bg-white rounded-3xl border border-teal-100 p-6 sm:p-10 shadow-sm relative overflow-hidden">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-xs font-bold mb-4">
-          <span class="w-2 h-2 rounded-full bg-teal-500"></span>
-          Arduino Nano USB OTG + PRS + MQ-135 + Weather AI
-        </div>
-        <h1 class="font-heading text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight max-w-2xl">
-          Smart Health, Hygiene &amp; Outdoor Safety Powered by Arduino Nano &amp; AI
-        </h1>
-        <p class="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
-          Connect your external <strong>Arduino Nano</strong> with a <strong>Pulse Rate Sensor (PRS)</strong> and <strong>MQ-135 Air Quality Sensor</strong> via USB OTG. BioGuard AI checks your heartbeat, outdoor air pollution, mask requirement, and local weather before you step outside.
+  <div class="container">
+    <!-- HOME -->
+    <section id="page-home" class="page active">
+      <div class="card">
+        <h2 style="margin-top:0">Health, Air Moisture &amp; Safety Monitor</h2>
+        <p class="info-text" style="font-size:14px">
+          Connect your Arduino via <b>Bluetooth</b> or <b>USB OTG</b> to track pulse rate, air quality, and moisture content in the air with live AI precautions.
         </p>
-
-        <!-- Hardware Connection Notice Banner -->
-        <div id="homeConnectionAlert" class="mt-5 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5 text-rose-800 text-xs sm:text-sm font-semibold">
-            <span class="w-2.5 h-2.5 rounded-full bg-rose-600 shrink-0"></span>
-            <span id="homeConnectionText">Status: <strong>Arduino is not connected</strong>. Connect your Arduino Nano via USB OTG to read live sensors.</span>
-          </div>
-          <button type="button" onclick="connectArduino()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shrink-0 transition cursor-pointer">
-            Connect via USB OTG
-          </button>
-        </div>
-
-        <div class="mt-6 flex flex-wrap gap-3">
-          <button type="button" onclick="navigateTo('monitor')" class="px-6 py-3.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-heading font-bold text-sm shadow-md shadow-teal-600/20 transition cursor-pointer">
-            Open Live Monitor &rarr;
-          </button>
-          <button type="button" onclick="navigateTo('advisor')" class="px-5 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-heading font-bold text-sm transition cursor-pointer">
-            Live AI Health Chat
-          </button>
-          <button type="button" onclick="navigateTo('hardware')" class="px-5 py-3.5 rounded-2xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-heading font-bold text-sm transition cursor-pointer">
-            Get Arduino Nano Code
-          </button>
-        </div>
-      </div>
-
-      <!-- Feature Highlights -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
-          <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-lg mb-3">&#10084;</div>
-          <h3 class="font-heading font-bold text-slate-900 text-base">Pulse Rate Sensor</h3>
-          <p class="mt-1 text-xs text-slate-600 leading-relaxed">Detects normal (60–100 BPM), low (&lt;60 BPM), or high (&gt;100 BPM) heart rate and gives immediate rest or hydration precautions.</p>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
-          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-lg mb-3">&#128168;</div>
-          <h3 class="font-heading font-bold text-slate-900 text-base">MQ-135 Mask Check</h3>
-          <p class="mt-1 text-xs text-slate-600 leading-relaxed">Measures smoke, gases, and air pollution to tell you immediately whether you must wear a protective mask outside.</p>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
-          <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center font-bold text-lg mb-3">&#9925;</div>
-          <h3 class="font-heading font-bold text-slate-900 text-base">Outdoor Weather Check</h3>
-          <p class="mt-1 text-xs text-slate-600 leading-relaxed">Fetches live outdoor temperature, humidity, and weather conditions via GPS or manual weather selection.</p>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
-          <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center font-bold text-lg mb-3">&#129658;</div>
-          <h3 class="font-heading font-bold text-slate-900 text-base">Live AI Hygiene Coach</h3>
-          <p class="mt-1 text-xs text-slate-600 leading-relaxed">Ask questions in live chat to understand precautions, mask grades, and hygiene steps tailored to your readings.</p>
-        </div>
-      </div>
-
-      <!-- Health & Hygiene Thresholds Reference -->
-      <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs">
-        <h2 class="font-heading font-bold text-lg text-slate-900 mb-3">Health &amp; Hygiene Decision Standards</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div class="overflow-x-auto border border-slate-200 rounded-2xl">
-            <table class="w-full text-left">
-              <thead class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
-                <tr>
-                  <th class="p-3">Pulse Rate (PRS)</th>
-                  <th class="p-3">Status</th>
-                  <th class="p-3">Outdoor Action</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100 text-slate-600">
-                <tr><td class="p-3 font-semibold">&lt; 60 BPM</td><td class="p-3 text-amber-700 font-bold">Low (Bradycardia)</td><td class="p-3">Rest indoors, sit down, hydrate</td></tr>
-                <tr><td class="p-3 font-semibold">60 – 100 BPM</td><td class="p-3 text-emerald-700 font-bold">Normal</td><td class="p-3">Safe to go outside if air/weather allow</td></tr>
-                <tr><td class="p-3 font-semibold">&gt; 100 BPM</td><td class="p-3 text-rose-700 font-bold">High (Tachycardia)</td><td class="p-3">Avoid heat/exertion; stay indoors &amp; rest</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="overflow-x-auto border border-slate-200 rounded-2xl">
-            <table class="w-full text-left">
-              <thead class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
-                <tr>
-                  <th class="p-3">MQ-135 Air Reading</th>
-                  <th class="p-3">Air Quality</th>
-                  <th class="p-3">Mask Requirement</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100 text-slate-600">
-                <tr><td class="p-3 font-semibold">0 – 100</td><td class="p-3 text-emerald-700 font-bold">Good / Clean</td><td class="p-3">No mask needed (optional in crowds)</td></tr>
-                <tr><td class="p-3 font-semibold">101 – 200</td><td class="p-3 text-amber-700 font-bold">Moderate</td><td class="p-3"><strong>Wear Surgical / Cloth Mask</strong></td></tr>
-                <tr><td class="p-3 font-semibold">&gt; 200</td><td class="p-3 text-rose-700 font-bold">Poor / Hazardous</td><td class="p-3"><strong>Wear N95 Mask &amp; Limit Outdoor Time</strong></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <button class="btn btn-green" onclick="openPage('monitor')">Open Live Monitor →</button>
+        <button class="btn btn-blue" onclick="openPage('monitor')">Connect via Bluetooth / USB</button>
+        <button class="btn btn-dark" onclick="openPage('chat')">Ask AI Health &amp; Air Assistant</button>
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- PAGE 2: LIVE MONITOR DASHBOARD                            -->
-    <!-- ========================================================= -->
-    <section id="page-monitor" class="page-view space-y-5">
-      <!-- USB OTG Connection Control Bar -->
-      <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="flex items-start sm:items-center gap-3.5">
-          <div id="connIconBox" class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 font-bold text-xl">
-            &#128268;
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <h2 id="connTitle" class="font-heading font-extrabold text-base sm:text-lg text-rose-700">Arduino is not connected</h2>
-            </div>
-            <p id="connSubtitle" class="text-xs text-slate-600 mt-0.5">
-              Plug your Arduino Nano into your phone using a USB OTG adapter, then tap Connect.
-            </p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" id="btnConnectUsb" onclick="connectArduino()" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-heading font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer">
-            Connect Arduino Nano (USB OTG)
-          </button>
-          <button type="button" id="btnDisconnectUsb" onclick="disconnectArduino()" class="hidden w-full sm:w-auto px-4 py-3 rounded-2xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-heading font-bold text-xs sm:text-sm transition cursor-pointer">
-            Disconnect
-          </button>
+    <!-- MONITOR -->
+    <section id="page-monitor" class="page">
+      <div class="card">
+        <button id="btConnectBtn" class="btn btn-blue" onclick="toggleBluetooth()">Connect via Bluetooth</button>
+        <button id="usbConnectBtn" class="btn btn-green" onclick="toggleUSB()">Connect via USB OTG</button>
+        <div id="connStatusText" class="info-text">
+          Choose Bluetooth (BLE UART) or USB OTG (Web Serial / WebUSB).
         </div>
       </div>
 
-      <!-- GO OUTSIDE MASTER VERDICT BANNER -->
-      <div id="verdictCard" class="rounded-3xl border-2 border-slate-300 bg-slate-100 p-6 shadow-xs transition">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <span id="verdictBadge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-slate-700 text-white">
-              Hardware Offline
-            </span>
-            <h2 id="verdictTitle" class="font-heading text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
-              Arduino is not connected
-            </h2>
-            <p id="verdictDesc" class="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
-              Connect your Arduino Nano (with PRS on A0 and MQ-135 on A1) via USB OTG to evaluate if it is safe to go outside.
-            </p>
-          </div>
-          <button type="button" onclick="navigateTo('advisor')" class="px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shrink-0 transition cursor-pointer">
-            Ask AI About Precautions &rarr;
-          </button>
-        </div>
+      <div class="card">
+        <div class="label">Pulse Rate Sensor (A0)</div>
+        <div class="value"><span id="bpmDisplay">--</span> <span style="font-size:18px">BPM</span></div>
+        <div id="bpmPill" class="pill">Waiting for data</div>
       </div>
 
-      <!-- 3 TELEMETRY CARDS: PULSE, MQ-135 AIR/MASK, WEATHER -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <!-- Card 1: Pulse Rate Sensor -->
-        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Pulse Rate Sensor (A0)</span>
-              <span id="pulseBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">Not Connected</span>
-            </div>
-            <div class="my-4 flex items-baseline gap-2">
-              <span id="bpmValue" class="font-heading text-4xl font-extrabold text-slate-900">--</span>
-              <span class="text-sm font-bold text-slate-400">BPM</span>
-            </div>
-            <p id="pulseAdvice" class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-2xl border border-slate-100">
-              Arduino is not connected. No live heart rate data available.
-            </p>
-          </div>
-        </div>
-
-        <!-- Card 2: MQ-135 Air Quality & Mask Check -->
-        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">MQ-135 Air Sensor (A1)</span>
-              <span id="airBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">Not Connected</span>
-            </div>
-            <div class="my-4 flex items-center justify-between">
-              <div class="flex items-baseline gap-2">
-                <span id="aqiValue" class="font-heading text-4xl font-extrabold text-slate-900">--</span>
-                <span class="text-sm font-bold text-slate-400">AQI</span>
-              </div>
-              <div class="text-right">
-                <span class="block text-[10px] font-bold uppercase text-slate-400">Wear Mask?</span>
-                <span id="maskVerdict" class="inline-block mt-0.5 px-3 py-1 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-600">STANDBY</span>
-              </div>
-            </div>
-            <p id="airAdvice" class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-2xl border border-slate-100">
-              Arduino is not connected. Connect sensor to check air pollution and mask requirement.
-            </p>
-          </div>
-        </div>
-
-        <!-- Card 3: Outdoor Weather Condition -->
-        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Outdoor Weather</span>
-              <button type="button" onclick="fetchGpsWeather()" class="text-[11px] font-bold text-teal-600 hover:underline cursor-pointer">
-                &#128205; GPS Sync
-              </button>
-            </div>
-            <div class="my-4 flex items-baseline justify-between">
-              <div>
-                <span id="weatherTemp" class="font-heading text-3xl font-extrabold text-slate-900">29&deg;C</span>
-                <span id="weatherCond" class="block text-xs font-bold text-sky-700 mt-0.5">Partly Cloudy</span>
-              </div>
-              <select id="weatherPreset" onchange="setManualWeather(this.value)" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-slate-700">
-                <option value="clear">Clear / Mild (28&deg;C)</option>
-                <option value="hot">Extreme Heat (39&deg;C)</option>
-                <option value="rain">Rain / Storm (23&deg;C)</option>
-                <option value="cold">Cold / Windy (11&deg;C)</option>
-                <option value="humid">High Humidity (33&deg;C)</option>
-              </select>
-            </div>
-            <p id="weatherAdvice" class="text-xs text-slate-600 leading-relaxed bg-sky-50/70 p-3 rounded-2xl border border-sky-100">
-              Mild outdoor temperature. Carry drinking water and check air quality before stepping out.
-            </p>
-          </div>
-        </div>
+      <div class="card">
+        <div class="label">Air Quality &amp; Gas (A1)</div>
+        <div class="value"><span id="aqiDisplay">--</span> <span style="font-size:18px">AQI</span></div>
+        <div id="aqiPill" class="pill">Waiting for data</div>
       </div>
 
-      <!-- HYGIENE & PRECAUTIONS CHECKLIST -->
-      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="font-heading font-bold text-base sm:text-lg text-slate-900">Personal Health &amp; Hygiene Precautions</h3>
-          <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-3 py-1 rounded-full">Live Checklist</span>
-        </div>
-        <ul id="hygieneChecklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-700">
-          <li class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center gap-2.5">
-            <span class="text-rose-600 font-bold">&#9888;</span>
-            <span><strong>Hardware Check:</strong> Connect Arduino Nano via USB OTG to activate personalized cardiac and mask precautions.</span>
-          </li>
-          <li class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center gap-2.5">
-            <span class="text-teal-600 font-bold">&#10003;</span>
-            <span><strong>Hand Hygiene:</strong> Wash hands with soap for 20 seconds or use 70% alcohol sanitizer after returning indoors.</span>
-          </li>
-          <li class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center gap-2.5">
-            <span class="text-teal-600 font-bold">&#10003;</span>
-            <span><strong>Sensor Hygiene:</strong> Wipe the Pulse Rate Sensor pad gently with a dry tissue before placing your fingertip.</span>
-          </li>
-          <li class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center gap-2.5">
-            <span class="text-teal-600 font-bold">&#10003;</span>
-            <span><strong>Hydration:</strong> Drink clean water before stepping outside, especially during warm or humid weather.</span>
-          </li>
-        </ul>
+      <div class="card">
+        <div class="label">Moisture Content in Air</div>
+        <div class="value"><span id="moistureDisplay">--</span> <span style="font-size:18px">%</span></div>
+        <div id="moisturePill" class="pill">Waiting for moisture data</div>
       </div>
+
+      <button class="btn btn-dark" onclick="askAboutAllReadings()">Ask AI About Precautions →</button>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- PAGE 3: LIVE AI HEALTH & HYGIENE CHAT ADVISOR             -->
-    <!-- ========================================================= -->
-    <section id="page-advisor" class="page-view">
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden flex flex-col h-[74vh] min-h-[480px]">
-        <!-- Chat Header -->
-        <div class="p-4 bg-gradient-to-r from-teal-700 to-cyan-700 text-white flex items-center justify-between gap-2">
-          <div>
-            <h2 class="font-heading font-bold text-base">BioGuard AI — Health &amp; Hygiene Advisor</h2>
-            <p id="chatSensorContext" class="text-[11px] text-teal-100">Context: Arduino is not connected | Weather: 28&deg;C Clear</p>
-          </div>
-          <button type="button" onclick="clearChat()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold cursor-pointer">
-            Reset
-          </button>
+    <!-- AI CHAT -->
+    <section id="page-chat" class="page">
+      <div class="card">
+        <div id="sensorSummary" class="info-text" style="margin-bottom:8px">
+          Current Readings — BPM: -- | AQI: -- | Air Moisture: --%
         </div>
-
-        <!-- Chat Messages -->
-        <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/70">
-          <div class="flex items-start gap-2.5">
-            <div class="w-8 h-8 rounded-xl bg-teal-600 text-white flex items-center justify-center text-xs font-bold shrink-0">AI</div>
-            <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3.5 text-xs sm:text-sm text-slate-700 shadow-2xs max-w-xl leading-relaxed">
-              Hello! I am <strong>BioGuard AI</strong>. Right now, your <strong>Arduino is not connected</strong>. Once you connect your Arduino Nano via USB OTG, I will read your live heart rate and MQ-135 air quality automatically. You can also ask me any question below about heart rate precautions, masks, weather, or hygiene!
-            </div>
+        <div id="chatLog" class="chat-log">
+          <div class="bubble ai">
+            Hi! Ask me about moisture content in the air, mold/dampness precautions, air quality, or your pulse rate.
           </div>
         </div>
-
-        <!-- Quick Question Chips -->
-        <div class="px-4 py-2.5 bg-white border-t border-slate-100 flex items-center gap-2 overflow-x-auto no-scrollbar">
-          <button type="button" onclick="askQuickQuestion('Can I go outside right now based on my sensors?')" class="shrink-0 px-3 py-1.5 rounded-full bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-semibold cursor-pointer">
-            Can I go outside?
-          </button>
-          <button type="button" onclick="askQuickQuestion('What precautions should I take if my pulse rate is high or low?')" class="shrink-0 px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-semibold cursor-pointer">
-            Abnormal pulse precautions
-          </button>
-          <button type="button" onclick="askQuickQuestion('When do I need to wear a mask according to the MQ-135 sensor?')" class="shrink-0 px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold cursor-pointer">
-            Mask &amp; air quality rules
-          </button>
-          <button type="button" onclick="askQuickQuestion('Give me a daily outdoor health and hygiene checklist.')" class="shrink-0 px-3 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-semibold cursor-pointer">
-            Hygiene checklist
-          </button>
+        <div class="chips">
+          <button class="chip" onclick="sendQuick('How is moisture in the air affecting comfort and mold?')">Air moisture check</button>
+          <button class="chip" onclick="sendQuick('Do I need a mask outside right now?')">Need a mask?</button>
+          <button class="chip" onclick="sendQuick('Give me health and hygiene precautions')">Precautions</button>
         </div>
-
-        <!-- Input Form -->
-        <form onsubmit="handleChatSubmit(event)" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
-          <input id="chatInput" type="text" placeholder="Ask about pulse, mask, weather, or hygiene..." class="flex-1 px-4 py-3 rounded-2xl bg-slate-100 focus:bg-white border border-slate-200 focus:border-teal-500 outline-none text-xs sm:text-sm" />
-          <button type="submit" class="px-5 py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm transition cursor-pointer">
-            Send
-          </button>
-        </form>
+        <div class="input-row">
+          <input id="chatInput" type="text" placeholder="Ask about air moisture, AQI, or BPM..." onkeydown="if(event.key==='Enter')sendMessage()" />
+          <button onclick="sendMessage()">Send</button>
+        </div>
       </div>
     </section>
+  </div>
 
-    <!-- ========================================================= -->
-    <!-- PAGE 4: HARDWARE WIRING & ARDUINO NANO CODE               -->
-    <!-- ========================================================= -->
-    <section id="page-hardware" class="page-view space-y-5">
-      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs">
-        <h2 class="font-heading text-xl font-extrabold text-slate-900">Arduino Nano Wiring &amp; USB OTG Setup</h2>
-        <p class="text-xs sm:text-sm text-slate-600 mt-1">
-          Connect your Pulse Rate Sensor and MQ-135 Air Quality Sensor to the Arduino Nano pins below, then connect the Arduino Nano to your phone using a USB OTG cable.
-        </p>
-
-        <div class="mt-4 overflow-x-auto border border-slate-200 rounded-2xl">
-          <table class="w-full text-left text-xs">
-            <thead class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
-              <tr>
-                <th class="p-3">Component</th>
-                <th class="p-3">Sensor Pin</th>
-                <th class="p-3">Arduino Nano Pin</th>
-                <th class="p-3">Notes</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 text-slate-600">
-              <tr><td class="p-3 font-bold text-slate-900">Pulse Rate Sensor (PRS)</td><td class="p-3">Signal (S) / VCC / GND</td><td class="p-3 font-mono font-bold text-teal-700">A0 / 5V / GND</td><td class="p-3">Place fingertip gently without pressing hard</td></tr>
-              <tr><td class="p-3 font-bold text-slate-900">MQ-135 Air Sensor</td><td class="p-3">AOUT / VCC / GND</td><td class="p-3 font-mono font-bold text-teal-700">A1 / 5V / GND</td><td class="p-3">Allow 30s warm-up for stable gas readings</td></tr>
-              <tr><td class="p-3 font-bold text-slate-900">Phone Connection</td><td class="p-3">Mini-USB / Type-C</td><td class="p-3 font-mono font-bold text-teal-700">USB OTG Cable</td><td class="p-3">Baud rate: 9600 bps (Chrome on Android)</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Arduino Nano Code Box -->
-      <div class="bg-slate-900 rounded-3xl p-5 sm:p-6 text-slate-100 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-teal-400">BioGuard_Arduino_Nano.ino</span>
-            <p class="text-[11px] text-slate-400">Upload this sketch to your Arduino Nano using Arduino IDE or ArduinoDroid on your phone.</p>
-          </div>
-          <button type="button" onclick="copyArduinoCode()" id="copyCodeBtn" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition cursor-pointer">
-            Copy Arduino Code
-          </button>
-        </div>
-        <pre id="arduinoCodeBlock" class="text-[11px] sm:text-xs font-mono bg-slate-950 p-4 rounded-2xl overflow-x-auto text-emerald-300 leading-relaxed border border-slate-800">// BioGuard AI - Arduino Nano Firmware (PRS + MQ-135)
-// Baud Rate: 9600 | Sends JSON: {"bpm":75,"aqi":82}
-
-const int PULSE_PIN = A0;   // Pulse Rate Sensor Signal
-const int MQ135_PIN = A1;   // MQ-135 Analog Output
-
-int threshold = 550;        // Adjust between 520-580 if needed
-int beatCount = 0;
-bool pulseDetected = false;
-unsigned long lastSampleTime = 0;
-unsigned long lastSendTime = 0;
-int currentBPM = 0;
-
-void setup() {
-  Serial.begin(9600);
-  pinMode(PULSE_PIN, INPUT);
-  pinMode(MQ135_PIN, INPUT);
-}
-
-void loop() {
-  unsigned long now = millis();
-
-  // Sample pulse waveform every 10ms
-  if (now - lastSampleTime >= 10) {
-    lastSampleTime = now;
-    int signal = analogRead(PULSE_PIN);
-
-    if (signal > threshold && !pulseDetected) {
-      pulseDetected = true;
-      beatCount++;
-    }
-    if (signal < (threshold - 30)) {
-      pulseDetected = false;
-    }
-  }
-
-  // Every 5 seconds, compute BPM & read MQ-135 air quality
-  if (now - lastSendTime >= 5000) {
-    lastSendTime = now;
-
-    // Convert 5-second beat count to Beats Per Minute
-    currentBPM = beatCount * 12;
-    beatCount = 0;
-
-    // Read MQ-135 raw (0-1023) and scale to 0-500 AQI range
-    int mqRaw = analogRead(MQ135_PIN);
-    int aqi = map(mqRaw, 0, 1023, 20, 500);
-
-    // Send clean JSON packet to BioGuard AI website via USB OTG
-    Serial.print("{\"bpm\":");
-    Serial.print(currentBPM);
-    Serial.print(",\"aqi\":");
-    Serial.print(aqi);
-    Serial.println("}");
-  }
-}</pre>
-      </div>
-    </section>
-  </main>
-
-  <!-- MOBILE BOTTOM NAVIGATION BAR -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 grid grid-cols-4 py-2 px-1">
-    <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-btn flex flex-col items-center gap-0.5 text-[11px] font-bold text-teal-700">
-      <span>&#127968;</span><span>Home</span>
-    </button>
-    <button type="button" data-nav="monitor" onclick="navigateTo('monitor')" class="nav-btn flex flex-col items-center gap-0.5 text-[11px] font-bold text-slate-500">
-      <span>&#128225;</span><span>Monitor</span>
-    </button>
-    <button type="button" data-nav="advisor" onclick="navigateTo('advisor')" class="nav-btn flex flex-col items-center gap-0.5 text-[11px] font-bold text-slate-500">
-      <span>&#129658;</span><span>AI Chat</span>
-    </button>
-    <button type="button" data-nav="hardware" onclick="navigateTo('hardware')" class="nav-btn flex flex-col items-center gap-0.5 text-[11px] font-bold text-slate-500">
-      <span>&#128187;</span><span>Code</span>
-    </button>
+  <nav class="bottom-nav">
+    <button id="nav-home" class="active" onclick="openPage('home')">Home</button>
+    <button id="nav-monitor" onclick="openPage('monitor')">Monitor</button>
+    <button id="nav-chat" onclick="openPage('chat')">AI Chat</button>
   </nav>
 
-  <script>
-    // =========================================================
-    // APPLICATION STATE (STRICTLY HARDWARE-DRIVEN)
-    // =========================================================
-    const state = {
-      connected: false,
-      port: null,
-      reader: null,
-      bpm: null,
-      aqi: null,
-      weather: {
-        temp: 28,
-        condition: 'Clear / Mild',
-        severity: 'good' // good | caution | bad
+  <script type="module">
+    import { serial as webUsbSerial } from 'https://esm.sh/web-serial-polyfill@1.0.15';
+
+    const NUS_SERVICE = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
+    const NUS_TX = '6e400003-b5a3-f393-e0a9-e50e24dcca9e';
+
+    let bpmVal = null;
+    let aqiVal = null;
+    let moistureVal = null;
+
+    let btDevice = null;
+    let btChar = null;
+    let usbPort = null;
+    let usbReading = false;
+    let incomingBuffer = '';
+
+    window.openPage = function(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      document.getElementById('nav-' + page).classList.add('active');
+    };
+
+    function setConnectionState(connected, message) {
+      const badge = document.getElementById('connBadge');
+      const btBtn = document.getElementById('btConnectBtn');
+      const usbBtn = document.getElementById('usbConnectBtn');
+      const statusText = document.getElementById('connStatusText');
+
+      if (connected) {
+        badge.textContent = 'Arduino Connected';
+        badge.classList.add('connected');
+        if (btDevice) btBtn.textContent = 'Disconnect Bluetooth';
+        if (usbPort) usbBtn.textContent = 'Disconnect USB OTG';
+      } else {
+        badge.textContent = 'Arduino Not Connected';
+        badge.classList.remove('connected');
+        btBtn.textContent = 'Connect via Bluetooth';
+        usbBtn.textContent = 'Connect via USB OTG';
+      }
+      if (message) statusText.textContent = message;
+    }
+
+    function applyTelemetry(data) {
+      if (typeof data.bpm === 'number' && !Number.isNaN(data.bpm)) {
+        bpmVal = Math.round(data.bpm);
+        document.getElementById('bpmDisplay').textContent = bpmVal;
+        const pill = document.getElementById('bpmPill');
+        if (bpmVal === 0) {
+          pill.textContent = 'Place finger on pulse sensor';
+          pill.className = 'pill';
+        } else if (bpmVal >= 60 && bpmVal <= 100) {
+          pill.textContent = 'Normal Resting Pulse';
+          pill.className = 'pill ok';
+        } else {
+          pill.textContent = bpmVal > 100 ? 'Elevated Pulse' : 'Low Pulse';
+          pill.className = 'pill bad';
+        }
+      }
+
+      if (typeof data.aqi === 'number' && !Number.isNaN(data.aqi)) {
+        aqiVal = Math.round(data.aqi);
+        document.getElementById('aqiDisplay').textContent = aqiVal;
+        const pill = document.getElementById('aqiPill');
+        if (aqiVal <= 100) {
+          pill.textContent = 'Good Air Quality';
+          pill.className = 'pill ok';
+        } else if (aqiVal <= 200) {
+          pill.textContent = 'Moderate Air — Mask Advised';
+          pill.className = 'pill';
+        } else {
+          pill.textContent = 'High Gas/Smoke — Wear Mask';
+          pill.className = 'pill bad';
+        }
+      }
+
+      const mRaw = (typeof data.moisture === 'number') ? data.moisture : data.humidity;
+      if (typeof mRaw === 'number' && !Number.isNaN(mRaw)) {
+        moistureVal = Math.min(100, Math.max(0, Math.round(mRaw)));
+        document.getElementById('moistureDisplay').textContent = moistureVal;
+        const pill = document.getElementById('moisturePill');
+        if (moistureVal < 30) {
+          pill.textContent = 'Dry Air (Low Moisture)';
+          pill.className = 'pill';
+        } else if (moistureVal <= 65) {
+          pill.textContent = 'Comfortable Air Moisture';
+          pill.className = 'pill ok';
+        } else {
+          pill.textContent = 'High Air Moisture (Damp / Humid)';
+          pill.className = 'pill bad';
+        }
+      }
+
+      document.getElementById('sensorSummary').textContent =
+        `Current Readings — BPM: ${bpmVal ?? '--'} | AQI: ${aqiVal ?? '--'} | Air Moisture: ${moistureVal !== null ? moistureVal + '%' : '--%'}`;
+    }
+
+    function consumeText(text) {
+      incomingBuffer += text;
+      const lines = incomingBuffer.split(/\r?\n/);
+      incomingBuffer = lines.pop();
+      for (const line of lines) {
+        const clean = line.trim();
+        if (!clean.startsWith('{')) continue;
+        try {
+          applyTelemetry(JSON.parse(clean));
+        } catch (_) {}
+      }
+    }
+
+    function onBluetoothData(event) {
+      const text = new TextDecoder().decode(event.target.value, { stream: true });
+      consumeText(text);
+    }
+
+    window.toggleBluetooth = async function() {
+      if (btDevice) {
+        try {
+          if (btChar) {
+            await btChar.stopNotifications();
+            btChar.removeEventListener('characteristicvaluechanged', onBluetoothData);
+          }
+          if (btDevice.gatt.connected) btDevice.gatt.disconnect();
+        } catch (_) {}
+        btDevice = null;
+        btChar = null;
+        setConnectionState(false, 'Bluetooth disconnected.');
+        return;
+      }
+
+      if (!('bluetooth' in navigator)) {
+        setConnectionState(false, 'Web Bluetooth requires Chrome with Bluetooth & Location enabled.');
+        return;
+      }
+
+      try {
+        setConnectionState(false, 'Scanning for Bluetooth device...');
+        const device = await navigator.bluetooth.requestDevice({
+          acceptAllDevices: true,
+          optionalServices: [NUS_SERVICE]
+        });
+
+        device.addEventListener('gattserverdisconnected', () => {
+          btDevice = null;
+          btChar = null;
+          setConnectionState(false, 'Bluetooth device disconnected.');
+        });
+
+        const server = await device.gatt.connect();
+        const service = await server.getPrimaryService(NUS_SERVICE);
+        const tx = await service.getCharacteristic(NUS_TX);
+        await tx.startNotifications();
+        tx.addEventListener('characteristicvaluechanged', onBluetoothData);
+
+        btDevice = device;
+        btChar = tx;
+        setConnectionState(true, `Connected via Bluetooth: ${device.name || 'Arduino'}`);
+      } catch (err) {
+        setConnectionState(false, 'Bluetooth error: ' + err.message);
       }
     };
 
-    // =========================================================
-    // NAVIGATION ROUTER
-    // =========================================================
-    function navigateTo(pageId, e) {
-      if (e) e.preventDefault();
-      document.querySelectorAll('.page-view').forEach(el => {
-        el.classList.remove('active-page');
-        el.style.display = 'none';
-      });
-      const target = document.getElementById('page-' + pageId);
-      if (target) {
-        target.classList.add('active-page');
-        target.style.display = 'block';
-      }
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const isMatch = btn.getAttribute('data-nav') === pageId;
-        if (btn.closest('header')) {
-          btn.className = isMatch
-            ? 'nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-teal-700 shadow-xs'
-            : 'nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
-        } else {
-          btn.className = isMatch
-            ? 'nav-btn flex flex-col items-center gap-0.5 text-[11px] font-bold text-teal-700'
-            : 'nav-btn flex flex-col items-center gap-0.5 text-[11px] font-bold text-slate-500';
-        }
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // =========================================================
-    // ARDUINO NANO USB OTG WEB SERIAL CONNECTION
-    // =========================================================
-    async function connectArduino() {
-      if (!('serial' in navigator)) {
-        alert('Web Serial is not supported in this browser. On your phone, open this HTTPS website in Google Chrome and plug in your Arduino Nano via USB OTG.');
-        return;
-      }
+    async function listenUSB(port) {
+      const decoder = new TextDecoder();
+      const reader = port.readable.getReader();
+      usbReading = true;
       try {
-        const port = await navigator.serial.requestPort();
-        await port.open({ baudRate: 9600 });
-        state.port = port;
-        state.connected = true;
-        updateDashboardUI();
-        readSerialLoop();
-      } catch (err) {
-        console.warn('Arduino connection cancelled or failed:', err);
-        setDisconnectedState();
-      }
-    }
-
-    async function disconnectArduino() {
-      try {
-        if (state.reader) {
-          await state.reader.cancel();
-          state.reader = null;
-        }
-        if (state.port) {
-          await state.port.close();
-          state.port = null;
-        }
-      } catch (e) {
-        console.warn(e);
-      }
-      setDisconnectedState();
-    }
-
-    function setDisconnectedState() {
-      state.connected = false;
-      state.bpm = null;
-      state.aqi = null;
-      updateDashboardUI();
-    }
-
-    async function readSerialLoop() {
-      const decoder = new TextDecoderStream();
-      state.port.readable.pipeTo(decoder.writable).catch(() => {});
-      const reader = decoder.readable.getReader();
-      state.reader = reader;
-      let buffer = '';
-
-      try {
-        while (true) {
+        while (usbReading) {
           const { value, done } = await reader.read();
           if (done) break;
-          if (value) {
-            buffer += value;
-            const lines = buffer.split('\n');
-            buffer = lines.pop();
-            for (const line of lines) {
-              parseArduinoLine(line.trim());
-            }
-          }
+          if (value) consumeText(decoder.decode(value, { stream: true }));
         }
       } catch (err) {
-        console.warn('Serial disconnected:', err);
+        setConnectionState(false, 'USB disconnected: ' + err.message);
       } finally {
-        setDisconnectedState();
+        try { reader.releaseLock(); } catch (_) {}
       }
     }
 
-    function parseArduinoLine(line) {
-      if (!line) return;
+    window.toggleUSB = async function() {
+      if (usbPort) {
+        usbReading = false;
+        try { await usbPort.close(); } catch (_) {}
+        usbPort = null;
+        setConnectionState(false, 'USB OTG disconnected.');
+        return;
+      }
+
+      const isAndroid = /Android/i.test(navigator.userAgent);
       try {
-        // Supports JSON {"bpm":76,"aqi":85}
-        if (line.startsWith('{')) {
-          const data = JSON.parse(line);
-          if (typeof data.bpm === 'number') state.bpm = data.bpm;
-          if (typeof data.aqi === 'number') state.aqi = data.aqi;
-          updateDashboardUI();
+        let port = null;
+        let label = '';
+
+        if (isAndroid && 'usb' in navigator) {
+          port = await webUsbSerial.requestPort();
+          label = 'Connected via Android WebUSB (9600 baud)';
+        } else if ('serial' in navigator) {
+          port = await navigator.serial.requestPort();
+          label = 'Connected via Web Serial (9600 baud)';
+        } else if ('usb' in navigator) {
+          port = await webUsbSerial.requestPort();
+          label = 'Connected via WebUSB (9600 baud)';
+        } else {
+          setConnectionState(false, 'Open this page in Chrome over HTTPS.');
           return;
         }
-        // Also supports CSV "76,85"
-        if (line.includes(',')) {
-          const parts = line.split(',').map(Number);
-          if (!isNaN(parts[0])) state.bpm = parts[0];
-          if (!isNaN(parts[1])) state.aqi = parts[1];
-          updateDashboardUI();
+
+        await port.open({ baudRate: 9600 });
+        usbPort = port;
+        setConnectionState(true, label);
+        listenUSB(port);
+      } catch (err) {
+        setConnectionState(false, 'USB error: ' + err.message);
+      }
+    };
+
+    function buildAIReply(prompt) {
+      const text = prompt.toLowerCase();
+      const notes = [];
+
+      if (moistureVal !== null) {
+        if (moistureVal > 65) {
+          notes.push(`Moisture content in the air is high (${moistureVal}%). Keep rooms ventilated or use a dehumidifier/fan to reduce dampness and mold growth.`);
+        } else if (moistureVal < 30) {
+          notes.push(`Air moisture is low (${moistureVal}%). Dry air can irritate your throat and skin—stay hydrated and consider light humidification.`);
+        } else {
+          notes.push(`Air moisture is at a comfortable level (${moistureVal}%).`);
         }
-      } catch (e) {
-        // Ignore partial serial startup frames
+      } else if (text.includes('moisture') || text.includes('humid') || text.includes('damp')) {
+        notes.push('Connect your sensor sending "moisture" (0–100%) to see live moisture content in the air; generally 30%–65% is comfortable, while high moisture above 65% encourages dampness and mold.');
       }
-    }
 
-    if ('serial' in navigator) {
-      navigator.serial.addEventListener('disconnect', () => {
-        setDisconnectedState();
-      });
-    }
-
-    // =========================================================
-    // WEATHER HANDLERS (GPS + MANUAL)
-    // =========================================================
-    function setManualWeather(type) {
-      const presets = {
-        clear: { temp: 28, condition: 'Clear / Mild', severity: 'good', advice: 'Mild outdoor temperature. Carry water and check air quality before stepping out.' },
-        hot:   { temp: 39, condition: 'Extreme Heat', severity: 'bad', advice: 'Heat stress risk! Avoid direct afternoon sun, wear light cotton clothes, and hydrate frequently.' },
-        rain:  { temp: 23, condition: 'Rain / Storm', severity: 'caution', advice: 'Wet and slippery conditions. Carry an umbrella and avoid waterlogged areas.' },
-        cold:  { temp: 11, condition: 'Cold / Windy', severity: 'caution', advice: 'Chilly weather can constrict airways. Wear warm layers and cover nose/mouth.' },
-        humid: { temp: 33, condition: 'High Humidity', severity: 'caution', advice: 'High humidity increases heart workload. Avoid heavy outdoor exercise.' }
-      };
-      const w = presets[type] || presets.clear;
-      state.weather = { temp: w.temp, condition: w.condition, severity: w.severity };
-      document.getElementById('weatherTemp').innerHTML = w.temp + '&deg;C';
-      document.getElementById('weatherCond').textContent = w.condition;
-      document.getElementById('weatherAdvice').textContent = w.advice;
-      updateDashboardUI();
-    }
-
-    function fetchGpsWeather() {
-      if (!navigator.geolocation) {
-        alert('Geolocation is not supported on this device.');
-        return;
-      }
-      document.getElementById('weatherCond').textContent = 'Locating GPS...';
-      navigator.geolocation.getCurrentPosition(async (pos) => {
-        try {
-          const { latitude, longitude } = pos.coords;
-          const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`);
-          const data = await res.json();
-          const temp = Math.round(data.current_weather.temperature);
-          const code = data.current_weather.weathercode;
-          let cond = 'Clear / Mild';
-          let sev = 'good';
-          let advice = 'Outdoor weather is comfortable. Check pulse and air quality before leaving.';
-
-          if (code >= 51) { cond = 'Rain / Showers'; sev = 'caution'; advice = 'Rain detected outside. Carry rain protection and keep sensors dry.'; }
-          else if (temp >= 36) { cond = 'Hot Weather'; sev = 'bad'; advice = 'High temperature outside! Stay hydrated and avoid peak afternoon sun.'; }
-          else if (temp <= 14) { cond = 'Cool / Chilly'; sev = 'caution'; advice = 'Cool outdoor air. Dress warmly before stepping out.'; }
-
-          state.weather = { temp, condition: cond, severity: sev };
-          document.getElementById('weatherTemp').innerHTML = temp + '&deg;C';
-          document.getElementById('weatherCond').textContent = cond;
-          document.getElementById('weatherAdvice').textContent = advice;
-          updateDashboardUI();
-        } catch (e) {
-          document.getElementById('weatherCond').textContent = 'GPS Weather Unavailable';
+      if (aqiVal !== null) {
+        if (aqiVal > 200) {
+          notes.push(`AQI is high (${aqiVal}). Avoid smoke/fumes and wear an N95 mask outdoors.`);
+        } else if (aqiVal > 100) {
+          notes.push(`AQI is moderate (${aqiVal}). Wearing a mask in dusty or smoky areas is recommended.`);
+        } else {
+          notes.push(`Air quality is good (${aqiVal} AQI).`);
         }
-      }, () => {
-        document.getElementById('weatherCond').textContent = 'Location Permission Denied';
-      });
+      }
+
+      if (bpmVal !== null && bpmVal > 0) {
+        if (bpmVal > 100) {
+          notes.push(`Pulse is elevated at ${bpmVal} BPM—rest and drink water.`);
+        } else if (bpmVal < 60) {
+          notes.push(`Pulse is ${bpmVal} BPM—rest and check if you feel any dizziness.`);
+        } else {
+          notes.push(`Pulse is normal at ${bpmVal} BPM.`);
+        }
+      }
+
+      if (notes.length === 0) {
+        return 'No live sensor values received yet. Connect via Bluetooth or USB OTG in Monitor to read BPM, AQI, and moisture content in the air.';
+      }
+      return notes.join(' ');
     }
 
-    // =========================================================
-    // MASTER DASHBOARD & PRECAUTIONS ENGINE
-    // =========================================================
-    function updateDashboardUI() {
-      const pill = document.getElementById('headerStatusPill');
-      const dot = document.getElementById('headerStatusDot');
-      const statusText = document.getElementById('headerStatusText');
-      const homeAlert = document.getElementById('homeConnectionAlert');
-      const homeText = document.getElementById('homeConnectionText');
-
-      if (!state.connected) {
-        // Offline / Not Connected State
-        pill.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-bold transition cursor-pointer bg-rose-50 border-rose-200 text-rose-700';
-        dot.className = 'w-2 h-2 rounded-full bg-rose-500';
-        statusText.textContent = 'Arduino is not connected';
-
-        homeAlert.className = 'mt-5 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
-        homeText.innerHTML = 'Status: <strong>Arduino is not connected</strong>. Connect your Arduino Nano via USB OTG to read live sensors.';
-
-        document.getElementById('connIconBox').className = 'w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 font-bold text-xl';
-        document.getElementById('connTitle').className = 'font-heading font-extrabold text-base sm:text-lg text-rose-700';
-        document.getElementById('connTitle').textContent = 'Arduino is not connected';
-        document.getElementById('connSubtitle').textContent = 'Plug your Arduino Nano into your phone using a USB OTG adapter, then tap Connect.';
-        document.getElementById('btnConnectUsb').classList.remove('hidden');
-        document.getElementById('btnDisconnectUsb').classList.add('hidden');
-
-        // Reset sensor displays
-        document.getElementById('bpmValue').textContent = '--';
-        document.getElementById('pulseBadge').textContent = 'Not Connected';
-        document.getElementById('pulseBadge').className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600';
-        document.getElementById('pulseAdvice').textContent = 'Arduino is not connected. No live heart rate data available.';
-
-        document.getElementById('aqiValue').textContent = '--';
-        document.getElementById('airBadge').textContent = 'Not Connected';
-        document.getElementById('airBadge').className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600';
-        document.getElementById('maskVerdict').textContent = 'STANDBY';
-        document.getElementById('maskVerdict').className = 'inline-block mt-0.5 px-3 py-1 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-600';
-        document.getElementById('airAdvice').textContent = 'Arduino is not connected. Connect sensor to check air pollution and mask requirement.';
-
-        // Verdict card
-        document.getElementById('verdictCard').className = 'rounded-3xl border-2 border-slate-300 bg-slate-100 p-6 shadow-xs transition';
-        document.getElementById('verdictBadge').className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-slate-700 text-white';
-        document.getElementById('verdictBadge').textContent = 'Hardware Offline';
-        document.getElementById('verdictTitle').textContent = 'Arduino is not connected';
-        document.getElementById('verdictDesc').textContent = 'Connect your Arduino Nano (PRS on A0, MQ-135 on A1) via USB OTG to evaluate outdoor safety.';
-
-        document.getElementById('chatSensorContext').textContent = `Context: Arduino is not connected | Weather: ${state.weather.temp}°C ${state.weather.condition}`;
-        return;
-      }
-
-      // Connected State
-      pill.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-bold transition cursor-pointer bg-emerald-50 border-emerald-200 text-emerald-700';
-      dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
-      statusText.textContent = 'Arduino Connected';
-
-      homeAlert.className = 'mt-5 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
-      homeText.innerHTML = 'Status: <strong>Arduino Nano Connected</strong> via USB OTG. Streaming live PRS &amp; MQ-135 readings.';
-
-      document.getElementById('connIconBox').className = 'w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 font-bold text-xl';
-      document.getElementById('connTitle').className = 'font-heading font-extrabold text-base sm:text-lg text-emerald-700';
-      document.getElementById('connTitle').textContent = 'Arduino Nano Connected (Live OTG)';
-      document.getElementById('connSubtitle').textContent = 'Receiving live Pulse Rate (A0) and MQ-135 Air Quality (A1) telemetry.';
-      document.getElementById('btnConnectUsb').classList.add('hidden');
-      document.getElementById('btnDisconnectUsb').classList.remove('hidden');
-
-      const bpm = state.bpm;
-      const aqi = state.aqi;
-
-      if (bpm === null || aqi === null) {
-        document.getElementById('verdictTitle').textContent = 'Waiting for first sensor packet...';
-        document.getElementById('verdictDesc').textContent = 'Place your fingertip gently on the Pulse Rate Sensor and keep the MQ-135 sensor exposed to air.';
-        return;
-      }
-
-      // Evaluate Pulse Rate
-      let pulseStatus = 'normal';
-      document.getElementById('bpmValue').textContent = bpm;
-      if (bpm < 60) {
-        pulseStatus = 'abnormal';
-        document.getElementById('pulseBadge').textContent = 'Low Pulse (<60)';
-        document.getElementById('pulseBadge').className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
-        document.getElementById('pulseAdvice').textContent = 'Abnormal Low Heart Rate: Sit down, rest indoors, drink water, and avoid going outside alone.';
-      } else if (bpm > 100) {
-        pulseStatus = 'abnormal';
-        document.getElementById('pulseBadge').textContent = 'High Pulse (>100)';
-        document.getElementById('pulseBadge').className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800';
-        document.getElementById('pulseAdvice').textContent = 'Abnormal High Heart Rate: Stay indoors, sit upright, take slow deep breaths, and avoid heat or walking outside.';
-      } else {
-        document.getElementById('pulseBadge').textContent = 'Normal (60–100)';
-        document.getElementById('pulseBadge').className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800';
-        document.getElementById('pulseAdvice').textContent = 'Normal Heart Rate: Your pulse is healthy and steady for normal outdoor activity.';
-      }
-
-      // Evaluate MQ-135 Air Quality & Mask Requirement
-      let airStatus = 'good';
-      let maskText = 'NO MASK NEEDED';
-      document.getElementById('aqiValue').textContent = aqi;
-      if (aqi <= 100) {
-        document.getElementById('airBadge').textContent = 'Good Air';
-        document.getElementById('airBadge').className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800';
-        document.getElementById('maskVerdict').textContent = 'NO MASK';
-        document.getElementById('maskVerdict').className = 'inline-block mt-0.5 px-3 py-1 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-800';
-        document.getElementById('airAdvice').textContent = 'Clean air detected. No mask is required outside (optional in crowded places).';
-      } else if (aqi <= 200) {
-        airStatus = 'moderate';
-        maskText = 'WEAR SURGICAL / CLOTH MASK';
-        document.getElementById('airBadge').textContent = 'Moderate Pollution';
-        document.getElementById('airBadge').className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
-        document.getElementById('maskVerdict').textContent = 'WEAR MASK';
-        document.getElementById('maskVerdict').className = 'inline-block mt-0.5 px-3 py-1 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-900';
-        document.getElementById('airAdvice').textContent = 'Moderate air pollutants detected. Wear a well-fitted mask if you go outside.';
-      } else {
-        airStatus = 'poor';
-        maskText = 'WEAR N95 MASK';
-        document.getElementById('airBadge').textContent = 'Poor / Hazardous';
-        document.getElementById('airBadge').className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800';
-        document.getElementById('maskVerdict').textContent = 'N95 REQUIRED';
-        document.getElementById('maskVerdict').className = 'inline-block mt-0.5 px-3 py-1 rounded-xl text-xs font-extrabold bg-rose-600 text-white';
-        document.getElementById('airAdvice').textContent = 'High air pollution/gas level! Stay indoors if possible, or wear a tight N95 mask.';
-      }
-
-      // Combined Go Outside Verdict
-      const vCard = document.getElementById('verdictCard');
-      const vBadge = document.getElementById('verdictBadge');
-      const vTitle = document.getElementById('verdictTitle');
-      const vDesc = document.getElementById('verdictDesc');
-
-      if (pulseStatus === 'abnormal' || airStatus === 'poor') {
-        vCard.className = 'rounded-3xl border-2 border-rose-300 bg-rose-50 p-6 shadow-xs transition';
-        vBadge.className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-rose-600 text-white';
-        vBadge.textContent = 'Do Not Go Outside';
-        vTitle.textContent = 'Stay Indoors — Health or Air Risk Detected';
-        vDesc.textContent = pulseStatus === 'abnormal'
-          ? `Your pulse is ${bpm} BPM (abnormal). Rest indoors until your heart rate returns to 60–100 BPM.`
-          : `Air quality is poor (AQI ${aqi}). Avoid going outside; if urgent, wear an N95 mask.`;
-      } else if (airStatus === 'moderate' || state.weather.severity !== 'good') {
-        vCard.className = 'rounded-3xl border-2 border-amber-300 bg-amber-50 p-6 shadow-xs transition';
-        vBadge.className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-600 text-white';
-        vBadge.textContent = 'Go Outside With Precautions';
-        vTitle.textContent = 'Safe With Mask & Weather Precautions';
-        vDesc.textContent = `Pulse is normal (${bpm} BPM), but air quality is ${aqi} AQI and weather is ${state.weather.condition}. ${maskText} and carry water.`;
-      } else {
-        vCard.className = 'rounded-3xl border-2 border-emerald-300 bg-emerald-50 p-6 shadow-xs transition';
-        vBadge.className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-600 text-white';
-        vBadge.textContent = 'Safe to Go Outside';
-        vTitle.textContent = 'All Clear — Safe to Step Outside';
-        vDesc.textContent = `Your heart rate (${bpm} BPM), clean air (${aqi} AQI), and outdoor weather (${state.weather.temp}°C ${state.weather.condition}) are all in safe ranges.`;
-      }
-
-      // Update Live Hygiene Checklist
-      const checklist = document.getElementById('hygieneChecklist');
-      checklist.innerHTML = `
-        <li class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center gap-2.5">
-          <span class="text-teal-600 font-bold">&#10003;</span>
-          <span><strong>Cardiac Status (${bpm} BPM):</strong> ${pulseStatus === 'normal' ? 'Heart rate is steady. Maintain normal walking pace.' : 'Abnormal pulse detected. Sit, rest, and hydrate indoors.'}</span>
-        </li>
-        <li class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center gap-2.5">
-          <span class="text-teal-600 font-bold">&#10003;</span>
-          <span><strong>Mask Hygiene (${aqi} AQI):</strong> ${aqi > 100 ? 'Wear a clean mask covering nose and mouth; replace if damp.' : 'Air is clean; keep a spare mask in your bag for dusty roads.'}</span>
-        </li>
-        <li class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center gap-2.5">
-          <span class="text-teal-600 font-bold">&#10003;</span>
-          <span><strong>Hand &amp; Face Hygiene:</strong> Wash hands for 20s and rinse face/eyes with clean water after returning home.</span>
-        </li>
-        <li class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center gap-2.5">
-          <span class="text-teal-600 font-bold">&#10003;</span>
-          <span><strong>Weather Care (${state.weather.temp}&deg;C):</strong> ${state.weather.condition}. Carry personal drinking water to prevent dehydration.</span>
-        </li>
-      `;
-
-      document.getElementById('chatSensorContext').textContent = `Context: ${bpm} BPM | ${aqi} AQI (${maskText}) | ${state.weather.temp}°C ${state.weather.condition}`;
+    function addBubble(msg, who) {
+      const log = document.getElementById('chatLog');
+      const div = document.createElement('div');
+      div.className = 'bubble ' + who;
+      div.textContent = msg;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
     }
 
-    // =========================================================
-    // LIVE AI HEALTH & HYGIENE CHAT ADVISOR
-    // =========================================================
-    function askQuickQuestion(text) {
-      document.getElementById('chatInput').value = text;
-      handleChatSubmit(new Event('submit'));
-    }
-
-    function handleChatSubmit(e) {
-      e.preventDefault();
+    window.sendMessage = function() {
       const input = document.getElementById('chatInput');
-      const query = input.value.trim();
-      if (!query) return;
+      const val = input.value.trim();
+      if (!val) return;
       input.value = '';
+      addBubble(val, 'me');
+      setTimeout(() => addBubble(buildAIReply(val), 'ai'), 150);
+    };
 
-      appendMessage('user', query);
-      const reply = generateHealthAiReply(query);
-      setTimeout(() => appendMessage('ai', reply), 250);
-    }
+    window.sendQuick = function(text) {
+      document.getElementById('chatInput').value = text;
+      sendMessage();
+    };
 
-    function appendMessage(sender, htmlText) {
-      const container = document.getElementById('chatMessages');
-      const row = document.createElement('div');
-      if (sender === 'user') {
-        row.className = 'flex items-start justify-end gap-2.5';
-        row.innerHTML = `<div class="bg-teal-600 text-white rounded-2xl rounded-tr-none p-3.5 text-xs sm:text-sm shadow-2xs max-w-xl leading-relaxed">${escapeHtml(htmlText)}</div>`;
-      } else {
-        row.className = 'flex items-start gap-2.5';
-        row.innerHTML = `
-          <div class="w-8 h-8 rounded-xl bg-teal-600 text-white flex items-center justify-center text-xs font-bold shrink-0">AI</div>
-          <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3.5 text-xs sm:text-sm text-slate-700 shadow-2xs max-w-xl leading-relaxed">${htmlText}</div>
-        `;
-      }
-      container.appendChild(row);
-      container.scrollTop = container.scrollHeight;
-    }
-
-    function generateHealthAiReply(query) {
-      const q = query.toLowerCase();
-
-      if (!state.connected || state.bpm === null || state.aqi === null) {
-        if (q.includes('outside') || q.includes('sensor') || q.includes('my')) {
-          return `<strong>Arduino is not connected.</strong> I cannot read your live pulse rate or MQ-135 air quality until you connect your Arduino Nano via USB OTG.<br><br>
-          <strong>General Rule Before Going Outside:</strong><br>
-          &bull; Only go outside if your resting pulse is <strong>60–100 BPM</strong>.<br>
-          &bull; Wear a mask whenever MQ-135 air pollution exceeds <strong>100 AQI</strong>.<br>
-          &bull; Current Weather: <strong>${state.weather.temp}&deg;C (${state.weather.condition})</strong>.`;
-        }
-      } else {
-        const bpm = state.bpm;
-        const aqi = state.aqi;
-        const pulseOk = bpm >= 60 && bpm <= 100;
-        const maskNeeded = aqi > 100;
-
-        if (q.includes('outside') || q.includes('go') || q.includes('safe')) {
-          return `<strong>Live Sensor Evaluation:</strong><br>
-          &bull; <strong>Pulse Rate:</strong> ${bpm} BPM (${pulseOk ? 'Normal' : 'Abnormal — Rest indoors!'})<br>
-          &bull; <strong>Air Quality (MQ-135):</strong> ${aqi} AQI (${maskNeeded ? '<strong>Wear a mask outside</strong>' : 'Clean air — no mask needed'})<br>
-          &bull; <strong>Outdoor Weather:</strong> ${state.weather.temp}&deg;C (${state.weather.condition})<br><br>
-          <strong>Verdict:</strong> ${(!pulseOk || aqi > 200) ? '<strong>Stay indoors</strong> and rest until your readings return to safe limits.' : '<strong>You can go outside</strong>' + (maskNeeded ? ' while wearing a mask and carrying water.' : '.')}`;
-        }
-      }
-
-      if (q.includes('pulse') || q.includes('heart') || q.includes('bpm')) {
-        return `<strong>Heart Rate Precautions:</strong><br>
-        &bull; <strong>Normal (60–100 BPM):</strong> Safe for regular daily activities and walking.<br>
-        &bull; <strong>High (&gt;100 BPM):</strong> Stop physical exertion immediately, sit in a cool ventilated room, sip water slowly, and practice slow deep breathing. Do not go out in hot weather.<br>
-        &bull; <strong>Low (&lt;60 BPM):</strong> If you feel dizzy, weak, or lightheaded, sit or lie down indoors and consult a doctor.`;
-      }
-
-      if (q.includes('mask') || q.includes('air') || q.includes('mq')) {
-        return `<strong>MQ-135 Air Quality &amp; Mask Guide:</strong><br>
-        &bull; <strong>0–100 AQI (Good):</strong> Clean air; no mask required.<br>
-        &bull; <strong>101–200 AQI (Moderate):</strong> Wear a clean surgical or 3-layer cloth mask outdoors.<br>
-        &bull; <strong>&gt;200 AQI (Poor/Hazardous):</strong> Wear a tight-fitting <strong>N95 mask</strong>, avoid outdoor exercise, and wash your face and hands upon returning.`;
-      }
-
-      return `<strong>Health &amp; Hygiene Precautions:</strong><br>
-      1. <strong>Pulse Check:</strong> Ensure your heart rate is between <strong>60–100 BPM</strong> before stepping outside.<br>
-      2. <strong>Mask &amp; Air Check:</strong> Wear a mask if MQ-135 AQI is above <strong>100</strong>.<br>
-      3. <strong>Personal Hygiene:</strong> Wash hands with soap for 20 seconds after returning indoors, avoid touching your face with unwashed hands, and keep your Pulse Rate Sensor clean.`;
-    }
-
-    function clearChat() {
-      document.getElementById('chatMessages').innerHTML = `
-        <div class="flex items-start gap-2.5">
-          <div class="w-8 h-8 rounded-xl bg-teal-600 text-white flex items-center justify-center text-xs font-bold shrink-0">AI</div>
-          <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3.5 text-xs sm:text-sm text-slate-700 shadow-2xs max-w-xl leading-relaxed">
-            Chat cleared. Status: <strong>${state.connected ? 'Arduino Nano Connected' : 'Arduino is not connected'}</strong>. Ask me anything about your pulse, air quality, mask, or outdoor hygiene!
-          </div>
-        </div>
-      `;
-    }
-
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    }
-
-    // =========================================================
-    // COPY ARDUINO CODE
-    // =========================================================
-    function copyArduinoCode() {
-      const code = document.getElementById('arduinoCodeBlock').textContent;
-      navigator.clipboard.writeText(code).then(() => {
-        const btn = document.getElementById('copyCodeBtn');
-        btn.textContent = 'Copied!';
-        setTimeout(() => { btn.textContent = 'Copy Arduino Code'; }, 2000);
-      });
-    }
-
-    // Initialize default offline state on page load
-    updateDashboardUI();
+    window.askAboutAllReadings = function() {
+      openPage('chat');
+      sendQuick('Give me precautions for current BPM, AQI, and moisture content in the air.');
+    };
   </script>
 </body>
 </html>
