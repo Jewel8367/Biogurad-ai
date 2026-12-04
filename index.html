@@ -108,7 +108,24 @@
       font-size: 14px;
       max-width: 320px;
       line-height: 1.5;
-      margin-bottom: 26px;
+      margin-bottom: 18px;
+    }
+    .splash-voice-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .voice-pill-btn {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.08);
+      cursor: pointer;
     }
     .enter-btn {
       border: none;
@@ -142,14 +159,15 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
     .sound-btn {
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid var(--border);
       color: #fff;
       border-radius: 999px;
       padding: 5px 10px;
-      font-size: 12px;
+      font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
     }
     .status-badge {
@@ -264,7 +282,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 10px;
       flex-wrap: wrap;
     }
@@ -383,7 +401,7 @@
   <div class="orb orb-2"></div>
   <div class="orb orb-3"></div>
 
-  <!-- COLORFUL WELCOME SPLASH WITH SOUND -->
+  <!-- COLORFUL WELCOME SPLASH WITH SOUND & VOICE SWITCHER -->
   <div id="welcomeSplash">
     <div class="shield-logo">🛡️</div>
     <h1 class="splash-title">BioGuard AI</h1>
@@ -391,12 +409,18 @@
     <p class="splash-sub">
       Real-Time Pulse, Air Quality, Air Moisture &amp; Temperature Shield with Live Voice Guidance
     </p>
+    <div class="splash-voice-row">
+      <button class="voice-pill-btn" onclick="cycleVoice(true)">🎭 Change Voice</button>
+      <button class="voice-pill-btn" onclick="playWelcomeSound()">🔊 Test Sound</button>
+    </div>
+    <div id="splashVoiceName" class="info-text" style="margin-bottom:18px">Voice: Default</div>
     <button class="enter-btn" onclick="startExperience()">Tap to Enter BioGuard AI ✨</button>
   </div>
 
   <header>
     <h1>🛡️ BioGuard AI</h1>
     <div class="header-actions">
+      <button class="sound-btn" onclick="cycleVoice(true)" title="Switch AI voice">🎭 Voice</button>
       <button class="sound-btn" onclick="playWelcomeSound()" title="Replay welcome sound">🔊</button>
       <span id="connBadge" class="status-badge">Not Connected</span>
     </div>
@@ -485,12 +509,15 @@
           <div id="sensorSummary" class="info-text">
             BPM: -- | AQI: -- | Moisture: --% | Temp: --°C
           </div>
-          <button id="autoVoiceBtn" class="voice-toggle" onclick="toggleAutoSpeak()">🔊 Voice Replies: ON</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="sound-btn" onclick="cycleVoice(true)">🎭 Change Voice</button>
+            <button id="autoVoiceBtn" class="voice-toggle" onclick="toggleAutoSpeak()">🔊 Voice Replies: ON</button>
+          </div>
         </div>
 
         <div id="chatLog" class="chat-log">
           <div class="bubble ai">
-            Welcome to BioGuard AI, powered by MedShield! Tap <b>🎤</b> to talk live, or ask whether to go outside, what to eat or drink, and how air moisture and temperature affect you.
+            Welcome to BioGuard AI, powered by MedShield! Tap <b>🎤</b> to talk live or <b>🎭 Change Voice</b> to switch the sound style.
           </div>
         </div>
 
@@ -530,19 +557,63 @@
     let tempVal = null;
     let autoSpeak = true;
 
+    let voices = [];
+    let currentVoiceIndex = 0;
+    const tonePresets = [
+      { label: 'Clear Guide', pitch: 1.0, rate: 1.0 },
+      { label: 'Energetic Shield', pitch: 1.22, rate: 1.08 },
+      { label: 'Calm Deep', pitch: 0.84, rate: 0.94 }
+    ];
+    let toneIndex = 0;
+
     let btDevice = null;
     let btChar = null;
     let usbPort = null;
     let usbReading = false;
     let incomingBuffer = '';
 
-    function speakText(text) {
-      if (!autoSpeak || !('speechSynthesis' in window)) return;
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      voices = window.speechSynthesis.getVoices() || [];
+      updateVoiceLabel();
+    }
+
+    function updateVoiceLabel() {
+      const preset = tonePresets[toneIndex];
+      const v = voices[currentVoiceIndex];
+      const nameText = v ? `${v.name.split(' ')[0]} (${preset.label})` : preset.label;
+      const el = document.getElementById('splashVoiceName');
+      if (el) el.textContent = 'Voice: ' + nameText;
+    }
+
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    window.cycleVoice = function(speakSample = false) {
+      loadVoices();
+      if (voices.length > 0) {
+        currentVoiceIndex = (currentVoiceIndex + 1) % voices.length;
+      }
+      toneIndex = (toneIndex + 1) % tonePresets.length;
+      updateVoiceLabel();
+      if (speakSample) {
+        speakText('Welcome to BioGuard AI, powered by MedShield', true);
+      }
+    };
+
+    function speakText(text, force = false) {
+      if ((!autoSpeak && !force) || !('speechSynthesis' in window)) return;
       try {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
-        utter.rate = 1.02;
-        utter.pitch = 1.05;
+        const preset = tonePresets[toneIndex];
+        if (voices.length > 0 && voices[currentVoiceIndex]) {
+          utter.voice = voices[currentVoiceIndex];
+        }
+        utter.pitch = preset.pitch;
+        utter.rate = preset.rate;
         window.speechSynthesis.speak(utter);
       } catch (_) {}
     }
@@ -552,11 +623,16 @@
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         const ctx = new AudioCtx();
-        const notes = [523.25, 659.25, 783.99, 1046.5];
+        const chordSets = [
+          [523.25, 659.25, 783.99, 1046.5],
+          [587.33, 739.99, 880.0, 1174.66],
+          [440.0, 554.37, 659.25, 880.0]
+        ];
+        const notes = chordSets[toneIndex % chordSets.length];
         notes.forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = 'sine';
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
           osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.11);
           gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.11);
           gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + idx * 0.11 + 0.03);
@@ -568,7 +644,7 @@
         });
       } catch (_) {}
 
-      speakText('Welcome to BioGuard AI, powered by MedShield');
+      speakText('Welcome to BioGuard AI, powered by MedShield', true);
     };
 
     window.startExperience = function() {
