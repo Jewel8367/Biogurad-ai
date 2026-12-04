@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BioGuard AI — Smart Health, Climate &amp; Air Monitor</title>
+  <title>BioGuard AI — Powered by MedShield</title>
   <style>
     :root {
       --bg-grad: linear-gradient(135deg, #090d16 0%, #0f1f38 45%, #0a2e2c 100%);
@@ -76,7 +76,7 @@
       justify-content: center;
       font-size: 44px;
       box-shadow: 0 0 40px rgba(16, 185, 129, 0.55);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       animation: pulseGlow 2.2s infinite;
     }
     @keyframes pulseGlow {
@@ -86,17 +86,29 @@
     .splash-title {
       font-size: 32px;
       font-weight: 900;
-      margin: 0 0 8px;
+      margin: 0 0 6px;
       background: linear-gradient(90deg, #34d399, #38bdf8, #c084fc);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+    }
+    .powered-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      margin-bottom: 14px;
     }
     .splash-sub {
       color: #cbd5e1;
       font-size: 14px;
       max-width: 320px;
       line-height: 1.5;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
     .enter-btn {
       border: none;
@@ -124,7 +136,7 @@
     }
     header h1 {
       margin: 0;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 900;
       background: linear-gradient(90deg, #34d399, #38bdf8);
       -webkit-background-clip: text;
@@ -180,7 +192,8 @@
       color: #6ee7b7;
       margin-bottom: 10px;
     }
-    .hero-banner h2 { margin: 0 0 8px; font-size: 23px; line-height: 1.25; }
+    .hero-banner h2 { margin: 0 0 4px; font-size: 23px; line-height: 1.25; }
+    .hero-powered { font-size: 12px; font-weight: 700; color: #7dd3fc; margin-bottom: 10px; }
     .hero-banner p { margin: 0 0 16px; font-size: 13.5px; color: #cbd5e1; line-height: 1.5; }
 
     .feature-grid {
@@ -374,6 +387,7 @@
   <div id="welcomeSplash">
     <div class="shield-logo">🛡️</div>
     <h1 class="splash-title">BioGuard AI</h1>
+    <div class="powered-tag">⚡ Powered by MedShield</div>
     <p class="splash-sub">
       Real-Time Pulse, Air Quality, Air Moisture &amp; Temperature Shield with Live Voice Guidance
     </p>
@@ -394,6 +408,7 @@
       <div class="hero-banner">
         <span class="hero-tag">● Live Bio-Environment Shield</span>
         <h2>Welcome to BioGuard AI</h2>
+        <div class="hero-powered">Powered by MedShield</div>
         <p>
           Track heart rate, air quality, moisture content in the air, and surrounding temperature via <b>Bluetooth</b> or <b>USB OTG</b> with smart food, outdoor, and voice advice.
         </p>
@@ -475,7 +490,7 @@
 
         <div id="chatLog" class="chat-log">
           <div class="bubble ai">
-            Welcome to BioGuard AI! Tap <b>🎤</b> to talk live, or ask whether to go outside, what to eat or drink, and how air moisture and temperature affect you.
+            Welcome to BioGuard AI, powered by MedShield! Tap <b>🎤</b> to talk live, or ask whether to go outside, what to eat or drink, and how air moisture and temperature affect you.
           </div>
         </div>
 
@@ -532,7 +547,7 @@
       } catch (_) {}
     }
 
-    // Futuristic Welcome Chime + Voice ("Welcome to BioGuard AI")
+    // Futuristic Welcome Chime + Voice ("Welcome to BioGuard AI, powered by MedShield")
     window.playWelcomeSound = function() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -553,7 +568,7 @@
         });
       } catch (_) {}
 
-      speakText('Welcome to BioGuard AI');
+      speakText('Welcome to BioGuard AI, powered by MedShield');
     };
 
     window.startExperience = function() {
@@ -797,7 +812,6 @@
         return 'No sensor readings yet. Connect your Arduino via Bluetooth or USB OTG in Monitor so I can check temperature, air moisture, AQI, and pulse.';
       }
 
-      // 1. Going outside guidance
       const highRiskOutdoors = (aqiVal !== null && aqiVal > 200) || (tempVal !== null && tempVal > 37);
       const cautionOutdoors = (aqiVal !== null && aqiVal > 100) || (tempVal !== null && tempVal > 32) || (moistureVal !== null && moistureVal > 75);
 
@@ -811,7 +825,6 @@
         }
       }
 
-      // 2. Temperature & surrounding moisture awareness + what to eat/drink
       if (tempVal !== null || moistureVal !== null) {
         const tempDesc = tempVal !== null ? `${tempVal}°C` : 'unknown temp';
         const moistDesc = moistureVal !== null ? `${moistureVal}% air moisture` : 'unknown moisture';
@@ -829,7 +842,6 @@
         }
       }
 
-      // 3. Air quality (AQI) & pulse (BPM)
       if (aqiVal !== null && aqiVal > 100) {
         notes.push(`Air quality is ${aqiVal} AQI—consider wearing a mask in smoky or dusty areas.`);
       }
